@@ -1,5 +1,6 @@
 ---
 import SosText from './SosText.astro';
+import SitePhoto from './SitePhoto.astro';
 import BenchmarkResults from './benchmark/BenchmarkResults.astro';
 import { localePath } from '../i18n/locales';
 import { getBenchmarkVisualCopy } from '../i18n/benchmarkVisuals';
@@ -44,11 +45,16 @@ const jsonLd = {
 
   <BenchmarkResults locale={locale} />
 
-  <section class="band" aria-labelledby="closing-heading">
+  <section class="band band--tint" aria-labelledby="closing-heading">
     <div class="band__inner">
-      <p class="kicker">{visual.closingKicker}</p>
-      <h2 id="closing-heading">{visual.closingTitle}</h2>
-      <p class="body">{visual.closingBody}</p>
+      <div class="band__copy">
+        <p class="kicker">{visual.closingKicker}</p>
+        <h2 id="closing-heading">{visual.closingTitle}</h2>
+        <p class="body">{visual.closingBody}</p>
+      </div>
+      <div class="band__photo">
+        <SitePhoto id="BENCHMARK-CLOSING-01" locale={locale} />
+      </div>
     </div>
   </section>
 
@@ -141,14 +147,40 @@ const jsonLd = {
   }
 
   .band {
-    padding: 5.5rem 0;
+    padding: 5rem 0;
+  }
+
+  .band--tint {
+    background: var(--color-surface);
+    border-block: 1px solid var(--color-border);
   }
 
   .band__inner {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
+    gap: 1.75rem;
+  }
+
+  .band__copy {
+    display: flex;
+    flex-direction: column;
     align-items: flex-start;
     gap: 1.15rem;
+    min-width: 0;
+  }
+
+  .band__photo {
+    width: 100%;
+  }
+
+  @media (min-width: 900px) {
+    .band__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(18rem, 1.12fr);
+      align-items: center;
+      column-gap: 3.5rem;
+    }
   }
 
   .kicker {

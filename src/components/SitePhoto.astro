@@ -1,0 +1,62 @@
+---
+import type { Locale } from '../i18n/locales';
+import { images, type ImageId } from '../i18n/siteImages';
+
+type Props = {
+  id: ImageId;
+  locale: Locale;
+  eager?: boolean;
+};
+
+const { id, locale, eager = false } = Astro.props;
+const image = images[id];
+---
+
+<figure class="photo">
+  <img
+    src={image.src}
+    alt={image.alt[locale]}
+    width={image.width}
+    height={image.height}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={eager ? 'high' : undefined}
+  />
+</figure>
+
+<style>
+  .photo {
+    margin: 0;
+  }
+
+  .photo img {
+    --fade-x: linear-gradient(
+      to right,
+      transparent 0,
+      rgb(0 0 0 / 0.55) 0.4rem,
+      #000 1.15rem,
+      #000 calc(100% - 1.15rem),
+      rgb(0 0 0 / 0.55) calc(100% - 0.4rem),
+      transparent 100%
+    );
+    --fade-y: linear-gradient(
+      to bottom,
+      transparent 0,
+      rgb(0 0 0 / 0.55) 0.35rem,
+      #000 1rem,
+      #000 calc(100% - 1rem),
+      rgb(0 0 0 / 0.55) calc(100% - 0.35rem),
+      transparent 100%
+    );
+    display: block;
+    width: 100%;
+    height: auto;
+    /* A short fringe only. The photograph stays sharp; the cut edge dissolves. */
+    -webkit-mask-image: var(--fade-x), var(--fade-y);
+    -webkit-mask-composite: source-in;
+    -webkit-mask-repeat: no-repeat;
+    mask-image: var(--fade-x), var(--fade-y);
+    mask-composite: intersect;
+    mask-repeat: no-repeat;
+  }
+</style>

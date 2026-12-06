@@ -16,5 +16,5 @@ const pageUrl = canonicalUrl(Astro.url.pathname);
 ---
 
 <BaseLayout route={route} title={copy.title} description={copy.description}>
-  <ContentPage copy={copy} locale={locale} pageUrl={pageUrl} />
+  <ContentPage copy={copy} locale={locale} pageUrl={pageUrl} route={route} />
 </BaseLayout>

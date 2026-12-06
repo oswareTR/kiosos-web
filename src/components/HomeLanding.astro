@@ -1,7 +1,7 @@
 ---
 import SitePhoto from './SitePhoto.astro';
 import { localePath } from '../i18n/locales';
-import { altForImage, homeImages } from '../i18n/siteImages';
+import type { ImageId } from '../i18n/siteImages';
 import { routePaths, type RouteId } from '../i18n/messages';
 import { getHomeCopy } from '../i18n/pageCopy';
 import type { Locale } from '../i18n/locales';
@@ -20,17 +20,11 @@ const homeLd = {
   inLanguage: locale === 'tr' ? 'tr' : 'en',
 };
 
-type CardImageKey = 'HOME-CARD-CIRAKAI-01' | 'HOME-CARD-MISSION-01' | 'HOME-CARD-BENCHMARK-01';
-
-const cardImageKeys: Partial<Record<RouteId, CardImageKey>> = {
+const cardImages: Partial<Record<RouteId, ImageId>> = {
   cirakai: 'HOME-CARD-CIRAKAI-01',
   mission: 'HOME-CARD-MISSION-01',
   benchmark: 'HOME-CARD-BENCHMARK-01',
 };
-
-function cardSrc(route: RouteId): string | undefined {
-  return homeImages.cards[route as keyof typeof homeImages.cards];
-}
 ---
 
 <div class="home">
@@ -43,20 +37,15 @@ function cardSrc(route: RouteId): string | undefined {
         width="220"
         height="200"
         decoding="async"
-        fetchpriority="high"
       />
       <h1>
         {copy.headlineBefore}<span class="accent">{copy.headlineAccent}</span>{copy.headlineAfter}
       </h1>
       <p class="lede">{copy.intro}</p>
     </div>
-    <SitePhoto
-      src={homeImages.hero}
-      alt={altForImage('HOME-HERO-01', locale)}
-      variant="hero"
-      eager
-      class="stage__photo"
-    />
+    <div class="stage__photo">
+      <SitePhoto id="HOME-HERO-01" locale={locale} eager />
+    </div>
   </header>
 
   <section class="products" aria-labelledby="products-label">
@@ -64,16 +53,19 @@ function cardSrc(route: RouteId): string | undefined {
     <ol>
       {
         copy.cards.map((card, index) => {
-          const src = cardSrc(card.route);
-          const altKey = cardImageKeys[card.route];
+          const imageId = cardImages[card.route];
           return (
             <li>
               <a href={localePath(routePaths[card.route], locale)}>
-                {src && altKey && <SitePhoto src={src} alt={altForImage(altKey, locale)} variant="card" class="card-thumb" />}
-                <span class="index" aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
+                {imageId && (
+                  <div class="card-photo">
+                    <SitePhoto id={imageId} locale={locale} />
+                  </div>
+                )}
                 <span class="copy">
+                  <span class="index" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
                   <span class="kicker">{card.kicker}</span>
                   <span class="title">{card.title}</span>
                   <span class="blurb">{card.blurb}</span>
@@ -109,10 +101,8 @@ function cardSrc(route: RouteId): string | undefined {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 2rem;
-    padding: 1.5rem 0 2.5rem;
-    min-height: min(82vh, 46rem);
-    justify-content: center;
+    gap: 2.25rem;
+    padding: 1.25rem 0 3.25rem;
   }
 
   .stage__copy {
@@ -122,37 +112,35 @@ function cardSrc(route: RouteId): string | undefined {
     text-align: center;
   }
 
-  @media (min-width: 880px) {
+  .stage__photo {
+    width: 100%;
+  }
+
+  @media (min-width: 900px) {
     .stage {
-      flex-direction: row;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(16rem, 30rem);
       align-items: center;
-      gap: 2.5rem;
+      gap: 3rem;
+      padding: 2rem 0 4rem;
     }
 
     .stage__copy {
-      flex: 1;
       align-items: flex-start;
       text-align: left;
-    }
-
-    .stage__photo {
-      flex: 1;
-      max-width: 32rem;
-    }
-
-    h1 {
-      max-width: 12ch;
+      min-width: 0;
+      container-type: inline-size;
     }
 
     .lede {
-      max-width: 26rem;
+      max-width: 28rem;
     }
   }
 
   .mark {
-    width: min(7.5rem, 32vw);
+    width: min(5.5rem, 28vw);
     height: auto;
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.35rem;
   }
 
   :global([data-theme='dark']) .mark {
@@ -162,10 +150,17 @@ function cardSrc(route: RouteId): string | undefined {
   h1 {
     margin: 0;
     max-width: 11ch;
-    font-size: clamp(2.75rem, 8vw, 5rem);
+    font-size: clamp(2.75rem, 8vw, 4.75rem);
     font-weight: 600;
     letter-spacing: -0.045em;
     line-height: 0.98;
+  }
+
+  @media (min-width: 900px) {
+    h1 {
+      max-width: 100%;
+      font-size: clamp(2.4rem, 13cqi, 4rem);
+    }
   }
 
   .accent {
@@ -173,19 +168,19 @@ function cardSrc(route: RouteId): string | undefined {
   }
 
   .lede {
-    margin: 1.5rem 0 0;
-    max-width: 22rem;
+    margin: 1.35rem 0 0;
+    max-width: 26rem;
     font-size: 1.0625rem;
     line-height: 1.55;
     color: var(--color-muted);
   }
 
   .products {
-    padding: 1rem 0 2rem;
+    padding: 0.5rem 0 2rem;
   }
 
   .products__label {
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.25rem;
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.14em;
@@ -201,20 +196,20 @@ function cardSrc(route: RouteId): string | undefined {
 
   li a {
     display: grid;
-    grid-template-columns: 5.5rem 1fr;
-    grid-template-rows: auto auto;
-    gap: 0.35rem 1.25rem;
-    align-items: start;
-    padding: 2rem 0;
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+    align-items: center;
+    padding: 2.25rem 0;
     text-decoration: none;
     color: inherit;
     border-top: 1px solid var(--color-border);
   }
 
-  @media (min-width: 640px) {
+  @media (min-width: 800px) {
     li a {
-      gap: 0.35rem 1.75rem;
-      padding: 2.25rem 0;
+      grid-template-columns: minmax(18rem, 26rem) minmax(0, 1fr);
+      gap: 2.75rem;
+      padding: 2.75rem 0;
     }
   }
 
@@ -227,29 +222,32 @@ function cardSrc(route: RouteId): string | undefined {
     letter-spacing: -0.035em;
   }
 
-  .card-thumb {
-    grid-column: 1;
-    grid-row: 1 / 3;
-    align-self: center;
+  .card-photo {
+    width: 100%;
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 800px) {
+    .card-photo {
+      max-width: none;
+    }
+  }
+
+  .copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    min-width: 0;
   }
 
   .index {
-    grid-column: 2;
-    grid-row: 1;
     font-size: 0.8125rem;
     font-weight: 500;
     letter-spacing: 0.08em;
     color: var(--color-muted);
     font-variant-numeric: tabular-nums;
-    padding-top: 0.15rem;
-  }
-
-  .copy {
-    grid-column: 2;
-    grid-row: 2;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
   }
 
   .kicker {
@@ -261,7 +259,7 @@ function cardSrc(route: RouteId): string | undefined {
   }
 
   .title {
-    font-size: clamp(2.25rem, 6vw, 3.75rem);
+    font-size: clamp(2.15rem, 5vw, 3.35rem);
     font-weight: 600;
     letter-spacing: -0.045em;
     line-height: 1;
@@ -271,8 +269,8 @@ function cardSrc(route: RouteId): string | undefined {
   .blurb {
     max-width: 28rem;
     margin-top: 0.35rem;
-    font-size: 1rem;
-    line-height: 1.5;
+    font-size: 1.0625rem;
+    line-height: 1.55;
     color: var(--color-muted);
   }
 
@@ -281,7 +279,7 @@ function cardSrc(route: RouteId): string | undefined {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.85rem;
-    padding: 4.5rem 0 1rem;
+    padding: 3.5rem 0 1rem;
   }
 
   .mission {

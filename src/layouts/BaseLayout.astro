@@ -5,7 +5,7 @@ import ThemeSwitcher from '../components/ThemeSwitcher.astro';
 import TopLogo from '../components/TopLogo.astro';
 import { localeHtml, localeOg } from '../i18n/locales';
 import type { RouteId } from '../i18n/messages';
-import { siteOgImage } from '../i18n/siteImages';
+import { altForImage, siteOgImage } from '../i18n/siteImages';
 import {
   alternateUrls,
   canonicalUrl,
@@ -96,7 +96,9 @@ const organizationLd = {
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:locale:alternate" content={ogLocaleAlt} />
     <meta property="og:image" content={new URL(siteOgImage, site.url).href} />
-    <meta property="og:image:alt" content="Kiosos — workshop and small business" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:image:alt" content={altForImage('SITE-OG-01', locale)} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={new URL(siteOgImage, site.url).href} />
     <meta name="twitter:title" content={fullTitle} />
@@ -180,5 +182,33 @@ const organizationLd = {
     display: flex;
     flex-direction: column;
     min-height: calc(100dvh - 5.5rem);
+  }
+
+  .band--tint {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .band--tint::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url('/images/SITE-TEXTURE-01.webp');
+    /* Zoom into the open center of the bench so edge tools stay out of frame. */
+    background-size: 240% auto;
+    background-position: center;
+    opacity: 0.045;
+  }
+
+  [data-theme='dark'] .band--tint::before {
+    opacity: 0.07;
+    mix-blend-mode: soft-light;
+  }
+
+  .band--tint > .band__inner {
+    position: relative;
+    z-index: 1;
   }
 </style>
