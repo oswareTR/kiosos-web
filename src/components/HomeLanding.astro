@@ -1,6 +1,8 @@
 ---
+import SitePhoto from './SitePhoto.astro';
 import { localePath } from '../i18n/locales';
-import { routePaths } from '../i18n/messages';
+import { altForImage, homeImages } from '../i18n/siteImages';
+import { routePaths, type RouteId } from '../i18n/messages';
 import { getHomeCopy } from '../i18n/pageCopy';
 import type { Locale } from '../i18n/locales';
 
@@ -17,43 +19,69 @@ const homeLd = {
   description: copy.description,
   inLanguage: locale === 'tr' ? 'tr' : 'en',
 };
+
+type CardImageKey = 'HOME-CARD-CIRAKAI-01' | 'HOME-CARD-MISSION-01' | 'HOME-CARD-BENCHMARK-01';
+
+const cardImageKeys: Partial<Record<RouteId, CardImageKey>> = {
+  cirakai: 'HOME-CARD-CIRAKAI-01',
+  mission: 'HOME-CARD-MISSION-01',
+  benchmark: 'HOME-CARD-BENCHMARK-01',
+};
+
+function cardSrc(route: RouteId): string | undefined {
+  return homeImages.cards[route as keyof typeof homeImages.cards];
+}
 ---
 
 <div class="home">
   <header class="stage">
-    <img
-      class="mark"
-      src="/kio_face.svg"
-      alt=""
-      width="220"
-      height="200"
-      decoding="async"
-      fetchpriority="high"
+    <div class="stage__copy">
+      <img
+        class="mark"
+        src="/kio_face.svg"
+        alt=""
+        width="220"
+        height="200"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <h1>
+        {copy.headlineBefore}<span class="accent">{copy.headlineAccent}</span>{copy.headlineAfter}
+      </h1>
+      <p class="lede">{copy.intro}</p>
+    </div>
+    <SitePhoto
+      src={homeImages.hero}
+      alt={altForImage('HOME-HERO-01', locale)}
+      variant="hero"
+      eager
+      class="stage__photo"
     />
-    <h1>
-      {copy.headlineBefore}<span class="accent">{copy.headlineAccent}</span>{copy.headlineAfter}
-    </h1>
-    <p class="lede">{copy.intro}</p>
   </header>
 
   <section class="products" aria-labelledby="products-label">
     <h2 id="products-label" class="products__label">{copy.exploreLabel}</h2>
     <ol>
       {
-        copy.cards.map((card, index) => (
-          <li>
-            <a href={localePath(routePaths[card.route], locale)}>
-              <span class="index" aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <span class="copy">
-                <span class="kicker">{card.kicker}</span>
-                <span class="title">{card.title}</span>
-                <span class="blurb">{card.blurb}</span>
-              </span>
-            </a>
-          </li>
-        ))
+        copy.cards.map((card, index) => {
+          const src = cardSrc(card.route);
+          const altKey = cardImageKeys[card.route];
+          return (
+            <li>
+              <a href={localePath(routePaths[card.route], locale)}>
+                {src && altKey && <SitePhoto src={src} alt={altForImage(altKey, locale)} variant="card" class="card-thumb" />}
+                <span class="index" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span class="copy">
+                  <span class="kicker">{card.kicker}</span>
+                  <span class="title">{card.title}</span>
+                  <span class="blurb">{card.blurb}</span>
+                </span>
+              </a>
+            </li>
+          );
+        })
       }
     </ol>
   </section>
@@ -80,11 +108,45 @@ const homeLd = {
   .stage {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
+    align-items: stretch;
+    gap: 2rem;
+    padding: 1.5rem 0 2.5rem;
     min-height: min(82vh, 46rem);
     justify-content: center;
-    padding: 1.5rem 0 3rem;
+  }
+
+  .stage__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  @media (min-width: 880px) {
+    .stage {
+      flex-direction: row;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .stage__copy {
+      flex: 1;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .stage__photo {
+      flex: 1;
+      max-width: 32rem;
+    }
+
+    h1 {
+      max-width: 12ch;
+    }
+
+    .lede {
+      max-width: 26rem;
+    }
   }
 
   .mark {
@@ -139,13 +201,21 @@ const homeLd = {
 
   li a {
     display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 1.25rem 1.75rem;
-    align-items: baseline;
-    padding: 2.25rem 0;
+    grid-template-columns: 5.5rem 1fr;
+    grid-template-rows: auto auto;
+    gap: 0.35rem 1.25rem;
+    align-items: start;
+    padding: 2rem 0;
     text-decoration: none;
     color: inherit;
     border-top: 1px solid var(--color-border);
+  }
+
+  @media (min-width: 640px) {
+    li a {
+      gap: 0.35rem 1.75rem;
+      padding: 2.25rem 0;
+    }
   }
 
   li:last-child a {
@@ -157,15 +227,26 @@ const homeLd = {
     letter-spacing: -0.035em;
   }
 
+  .card-thumb {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+
   .index {
+    grid-column: 2;
+    grid-row: 1;
     font-size: 0.8125rem;
     font-weight: 500;
     letter-spacing: 0.08em;
     color: var(--color-muted);
     font-variant-numeric: tabular-nums;
+    padding-top: 0.15rem;
   }
 
   .copy {
+    grid-column: 2;
+    grid-row: 2;
     display: flex;
     flex-direction: column;
     gap: 0.35rem;

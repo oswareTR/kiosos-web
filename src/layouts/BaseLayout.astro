@@ -5,12 +5,14 @@ import ThemeSwitcher from '../components/ThemeSwitcher.astro';
 import TopLogo from '../components/TopLogo.astro';
 import { localeHtml, localeOg } from '../i18n/locales';
 import type { RouteId } from '../i18n/messages';
+import { siteOgImage } from '../i18n/siteImages';
 import {
   alternateUrls,
   canonicalUrl,
   defaultDescription,
   pageTitle,
   resolveLocale,
+  site,
   type PageMeta,
 } from '../lib/site';
 
@@ -93,7 +95,10 @@ const organizationLd = {
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:locale:alternate" content={ogLocaleAlt} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={new URL(siteOgImage, site.url).href} />
+    <meta property="og:image:alt" content="Kiosos — workshop and small business" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={new URL(siteOgImage, site.url).href} />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={desc} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
