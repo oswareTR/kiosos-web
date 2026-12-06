@@ -8,11 +8,11 @@ export type NavItem = {
   route: RouteId;
 };
 
-/** Sales help, Spot, and Kiosk. */
-const productMenuRoutes: RouteId[] = ['product', 'spot', 'kiosk'];
+/** ÇırakAI — product menu. */
+const productMenuRoutes: RouteId[] = ['cirakai'];
 
-/** About, mission, contact — under Other menu. */
-const otherMenuRoutes: RouteId[] = ['about', 'mission', 'contact'];
+/** About, mission, benchmark, contact — under Other menu. */
+const otherMenuRoutes: RouteId[] = ['about', 'mission', 'benchmark', 'contact'];
 
 function labelForRoute(route: RouteId, locale: Locale): string {
   const nav = getMessages(locale).nav;

@@ -1,6 +1,6 @@
 # kiosos-web
 
-Static marketing site for **[kiosos.com](https://kiosos.com)** — Phase 1 of the [Kiosos roadmap](https://github.com/oswareTR/kiosos-vault/blob/main/roadmap/sequencing.md).
+Static marketing site for **[kiosos.com](https://kiosos.com)** — AI research and frontier deployed engineering (benchmark → ÇırakAI).
 
 ## Stack
 

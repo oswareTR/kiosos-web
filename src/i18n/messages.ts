@@ -3,19 +3,17 @@ import type { Locale } from './locales';
 export type RouteId =
   | 'home'
   | 'about'
-  | 'product'
   | 'mission'
-  | 'spot'
-  | 'kiosk'
+  | 'benchmark'
+  | 'cirakai'
   | 'contact';
 
 export const routePaths: Record<RouteId, string> = {
   home: '/',
   about: '/about',
-  product: '/product',
   mission: '/mission',
-  spot: '/spot',
-  kiosk: '/kiosk',
+  benchmark: '/benchmark',
+  cirakai: '/cirakai',
   contact: '/contact',
 };
 
@@ -36,10 +34,9 @@ type Messages = {
     productsMenu: string;
     home: string;
     about: string;
-    product: string;
     mission: string;
-    spot: string;
-    kiosk: string;
+    benchmark: string;
+    cirakai: string;
     contact: string;
   };
   theme: { toggle: string; toLight: string; toDark: string };
@@ -50,20 +47,19 @@ type Messages = {
 export const messages: Record<Locale, Messages> = {
   en: {
     site: {
-      title: 'Kiosos — to help you sell',
+      title: 'Kiosos — AI for the workshop',
       description:
-        'Kiosos helps you sell the next product — in the shop, at the table, and at the counter.',
+        'Master know-how and the details that run your shop — together with AI. ÇırakAI workshop memory, from your phone.',
     },
     nav: {
       site: 'Site',
       otherMenu: 'Other',
-      productsMenu: 'Products',
+      productsMenu: 'Product',
       home: 'Home',
       about: 'About',
-      product: 'Sales help',
       mission: 'Mission',
-      spot: 'Spot',
-      kiosk: 'Kiosk',
+      benchmark: 'Benchmark',
+      cirakai: 'ÇırakAI',
       contact: 'Contact',
     },
     theme: {
@@ -87,20 +83,19 @@ export const messages: Record<Locale, Messages> = {
   },
   tr: {
     site: {
-      title: 'Kiosos — satışta yardım',
+      title: 'Kiosos — atölye için yapay zekâ',
       description:
-        'Kiosos satışta yardım eder — mağazada, masada ve tezgâhta sıradaki ürün.',
+        'Ustanın bilgisi ve işinizin önemli detayları — yapay zeka ile. Telefondan atölye hafızası: ÇırakAI.',
     },
     nav: {
       site: 'Site',
       otherMenu: 'Diğer',
-      productsMenu: 'Ürünler',
+      productsMenu: 'Ürün',
       home: 'Ana sayfa',
       about: 'Hakkımızda',
-      product: 'Satış yardımı',
       mission: 'Misyon',
-      spot: 'Spot',
-      kiosk: 'Kiosk',
+      benchmark: 'Benchmark',
+      cirakai: 'ÇırakAI',
       contact: 'İletişim',
     },
     theme: {

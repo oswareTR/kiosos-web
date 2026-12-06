@@ -1,0 +1,447 @@
+---
+import type { Locale } from '../../i18n/locales';
+import { benchmarkSnapshot, getBenchmarkVisualCopy } from '../../i18n/benchmarkVisuals';
+import ScoreRing from './ScoreRing.astro';
+
+type Props = { locale: Locale };
+
+const { locale } = Astro.props;
+const t = getBenchmarkVisualCopy(locale);
+const { models, scenarios, agreement, questionCount } = benchmarkSnapshot;
+
+const easyAvg = Math.round((scenarios.fallen.gemini + scenarios.fallen.kimi) / 2);
+const hardAvg = Math.round((scenarios.supported.gemini + scenarios.supported.kimi) / 2);
+
+const agreementTotal = agreement.bothRight + agreement.bothWrong + agreement.split;
+const segBothRight = (agreement.bothRight / agreementTotal) * 100;
+const segBothWrong = (agreement.bothWrong / agreementTotal) * 100;
+const segSplit = (agreement.split / agreementTotal) * 100;
+
+---
+
+<section class="results" aria-labelledby="results-heading">
+  <div class="results__inner">
+    <p class="results__kicker">{t.resultsKicker}</p>
+    <h2 id="results-heading" class="results__title">{t.resultsTitle}</h2>
+    <p class="results__lead">{t.resultsLead}</p>
+    <p class="results__meta">{t.metaLine}</p>
+
+    <div class="results__hero">
+      <div class="results__rings">
+        {
+          models.map((m) => (
+            <ScoreRing
+              value={m.accuracy}
+              label={m.shortLabel[locale]}
+              caption={t.scoreCaption}
+              accent="default"
+            />
+          ))
+        }
+      </div>
+      <span class="results__tie">{t.tieBadge}</span>
+    </div>
+
+    <div class="results__grid">
+      <article class="panel panel--chart">
+        <p class="panel__kicker">{t.scenarioKicker}</p>
+        <h3 class="panel__title">{t.scenarioTitle}</h3>
+        <p class="panel__lead">{t.scenarioLead}</p>
+
+        <div class="scenario-bars" role="list">
+          <div class="scenario-bars__row" role="listitem">
+            <span class="scenario-bars__hint">{t.scenarioEasyHint}</span>
+            <div class="scenario-bars__track" aria-hidden="true">
+              <div class="scenario-bars__fill scenario-bars__fill--high" style={`width: ${easyAvg}%`} />
+            </div>
+            <div class="scenario-bars__scores">
+              <span class="scenario-bars__pct">{easyAvg}%</span>
+            </div>
+          </div>
+          <div class="scenario-bars__row" role="listitem">
+            <span class="scenario-bars__hint">{t.scenarioHardHint}</span>
+            <div class="scenario-bars__track" aria-hidden="true">
+              <div class="scenario-bars__fill scenario-bars__fill--low" style={`width: ${hardAvg}%`} />
+            </div>
+            <div class="scenario-bars__scores">
+              <span class="scenario-bars__pct">{hardAvg}%</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel panel--donut">
+        <p class="panel__kicker">{t.agreementKicker}</p>
+        <h3 class="panel__title">{t.agreementTitle}</h3>
+        <p class="panel__lead">{t.agreementLead}</p>
+
+        <div class="agreement">
+          <svg class="agreement__svg" viewBox="0 0 120 120" role="img" aria-label={`${agreement.bothRight} both right, ${agreement.bothWrong} both wrong, ${agreement.split} split`}>
+            <circle cx="60" cy="60" r="48" fill="none" stroke="var(--color-border)" stroke-width="14" />
+            {
+              segBothRight > 0 && (
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="48"
+                  fill="none"
+                  stroke="var(--color-sos)"
+                  stroke-width="14"
+                  stroke-dasharray={`${(segBothRight / 100) * 2 * Math.PI * 48} ${2 * Math.PI * 48}`}
+                  stroke-dashoffset="0"
+                  transform="rotate(-90 60 60)"
+                />
+              )
+            }
+            {
+              segBothWrong > 0 && (
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="48"
+                  fill="none"
+                  stroke="color-mix(in srgb, var(--color-muted) 70%, var(--color-text))"
+                  stroke-width="14"
+                  stroke-dasharray={`${(segBothWrong / 100) * 2 * Math.PI * 48} ${2 * Math.PI * 48}`}
+                  stroke-dashoffset={`${-(segBothRight / 100) * 2 * Math.PI * 48}`}
+                  transform="rotate(-90 60 60)"
+                />
+              )
+            }
+            {
+              segSplit > 0 && (
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="48"
+                  fill="none"
+                  stroke="color-mix(in srgb, var(--color-border) 80%, var(--color-text))"
+                  stroke-width="14"
+                  stroke-dasharray={`${(segSplit / 100) * 2 * Math.PI * 48} ${2 * Math.PI * 48}`}
+                  stroke-dashoffset={`${-((segBothRight + segBothWrong) / 100) * 2 * Math.PI * 48}`}
+                  transform="rotate(-90 60 60)"
+                />
+              )
+            }
+            <text x="60" y="56" text-anchor="middle" class="agreement__center-n">{questionCount}</text>
+            <text x="60" y="72" text-anchor="middle" class="agreement__center-l">Q</text>
+          </svg>
+          <ul class="agreement__legend">
+            <li>
+              <span class="agreement__dot agreement__dot--right" aria-hidden="true" />
+              <span><strong>{agreement.bothRight}</strong> {t.bothRightLabel}</span>
+            </li>
+            <li>
+              <span class="agreement__dot agreement__dot--wrong" aria-hidden="true" />
+              <span><strong>{agreement.bothWrong}</strong> {t.bothWrongLabel}</span>
+            </li>
+            <li>
+              <span class="agreement__dot agreement__dot--split" aria-hidden="true" />
+              <span><strong>{agreement.split}</strong> {t.splitLabel}</span>
+            </li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .results {
+    padding: 4rem 0 5rem;
+    background: var(--color-surface);
+    border-block: 1px solid var(--color-border);
+  }
+
+  .results__inner {
+    width: min(68rem, calc(100% - 2.5rem));
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .results__kicker {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .results__title {
+    margin: 0;
+    max-width: 18ch;
+    font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+  }
+
+  .results__lead {
+    margin: 0;
+    max-width: 40rem;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--color-muted);
+  }
+
+  .results__meta {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-muted);
+    opacity: 0.9;
+  }
+
+  .results__hero {
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 2rem 1.25rem 1.75rem;
+    border-radius: 1.5rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-float);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .results__rings {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem 2.5rem;
+  }
+
+  .results__tie {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    padding: 0 1rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-sos) 12%, var(--color-surface));
+    color: var(--color-sos);
+    border: 1px solid color-mix(in srgb, var(--color-sos) 25%, transparent);
+  }
+
+  .results__grid {
+    width: 100%;
+    margin-top: 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 800px) {
+    .results__grid {
+      grid-template-columns: 1.2fr 1fr;
+      align-items: stretch;
+    }
+  }
+
+  .panel {
+    padding: 1.75rem 1.5rem 2rem;
+    border-radius: 1.5rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-float);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .panel__kicker {
+    margin: 0;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .panel__title {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    max-width: 22ch;
+  }
+
+  .panel__lead {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--color-muted);
+    max-width: 36rem;
+  }
+
+  .scenario-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+    margin-top: 1rem;
+  }
+
+  .scenario-bars__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  @media (min-width: 520px) {
+    .scenario-bars__row {
+      grid-template-columns: minmax(7rem, 9rem) 1fr auto;
+      align-items: center;
+      gap: 0.75rem 1rem;
+    }
+  }
+
+  .scenario-bars__hint {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-muted);
+    line-height: 1.3;
+  }
+
+  .scenario-bars__track {
+    height: 0.65rem;
+    border-radius: 999px;
+    background: var(--color-border);
+    overflow: hidden;
+  }
+
+  .scenario-bars__fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-sos) 85%, #000),
+      var(--color-sos)
+    );
+    min-width: 0.25rem;
+    transition: width 0.9s ease;
+  }
+
+  .scenario-bars__fill--low {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-text) 35%, var(--color-muted)),
+      color-mix(in srgb, var(--color-muted) 80%, var(--color-text))
+    );
+  }
+
+  .scenario-bars__scores {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
+
+  @media (min-width: 520px) {
+    .scenario-bars__scores {
+      align-items: flex-end;
+      text-align: right;
+    }
+  }
+
+  .scenario-bars__pct {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .scenario-bars__sub {
+    font-size: 0.6875rem;
+    color: var(--color-muted);
+    max-width: 12rem;
+    line-height: 1.35;
+  }
+
+  .agreement {
+    margin-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 420px) {
+    .agreement {
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 1.75rem;
+    }
+  }
+
+  .agreement__svg {
+    width: 8.5rem;
+    height: 8.5rem;
+    flex-shrink: 0;
+  }
+
+  .agreement__center-n {
+    font-size: 1.65rem;
+    font-weight: 600;
+    fill: var(--color-text);
+    font-family: system-ui, sans-serif;
+  }
+
+  .agreement__center-l {
+    font-size: 0.75rem;
+    font-weight: 600;
+    fill: var(--color-muted);
+    font-family: system-ui, sans-serif;
+    letter-spacing: 0.08em;
+  }
+
+  .agreement__legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+
+  .agreement__legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .agreement__legend strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .agreement__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .agreement__dot--right {
+    background: var(--color-sos);
+  }
+
+  .agreement__dot--wrong {
+    background: color-mix(in srgb, var(--color-muted) 70%, var(--color-text));
+  }
+
+  .agreement__dot--split {
+    background: var(--color-border);
+  }
+</style>

@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BenchmarkPage from '../components/BenchmarkPage.astro';
+import { getRichPageCopy } from '../i18n/pageCopy';
+import { canonicalUrl, resolveLocale } from '../lib/site';
+
+const locale = resolveLocale(Astro.currentLocale);
+const copy = getRichPageCopy(locale, 'benchmark');
+const pageUrl = canonicalUrl(Astro.url.pathname);
+---
+
+<BaseLayout route="benchmark" title={copy.title} description={copy.description}>
+  <BenchmarkPage locale={locale} pageUrl={pageUrl} />
+</BaseLayout>

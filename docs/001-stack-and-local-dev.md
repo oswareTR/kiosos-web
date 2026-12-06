@@ -1,6 +1,6 @@
 # Stack and local development
 
-Product context lives in **kiosos-vault**. This repo is the static marketing site for [kiosos.com](https://kiosos.com).
+This repo is the static marketing site for [kiosos.com](https://kiosos.com). It presents Kiosos as an AI research company (spatial benchmark, ÇırakAI). Long-form product docs may live in **kiosos-vault** or other repos.
 
 ## Why Astro (on Vite)
 
@@ -19,6 +19,10 @@ Vault decision [0011](https://github.com/oswareTR/kiosos-vault/blob/main/decisio
 - **`public/robots.txt`** — allows indexing; points at sitemap.
 
 Add JSON-LD and per-page meta via layout props as pages grow.
+
+## Pages
+
+Public routes: **home**, **about**, **mission**, **benchmark**, **cirakai**, **contact** (EN unprefixed; TR under `/tr/`).
 
 ## Languages
 

@@ -1,0 +1,103 @@
+---
+type Props = {
+  value: number;
+  label: string;
+  caption: string;
+  accent?: 'default' | 'muted';
+};
+
+const { value, label, caption, accent = 'default' } = Astro.props;
+const size = 168;
+const stroke = 10;
+const r = (size - stroke) / 2;
+const c = 2 * Math.PI * r;
+const offset = c * (1 - value / 100);
+---
+
+<div class:list={['score-ring', { 'score-ring--muted': accent === 'muted' }]} role="img" aria-label={`${label}: ${value} percent ${caption}`}>
+  <svg class="score-ring__svg" width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+    <circle class="score-ring__track" cx={size / 2} cy={size / 2} r={r} fill="none" stroke-width={stroke} />
+    <circle
+      class="score-ring__fill"
+      cx={size / 2}
+      cy={size / 2}
+      r={r}
+      fill="none"
+      stroke-width={stroke}
+      stroke-dasharray={c}
+      stroke-dashoffset={offset}
+      stroke-linecap="round"
+      transform={`rotate(-90 ${size / 2} ${size / 2})`}
+    />
+  </svg>
+  <div class="score-ring__center">
+    <span class="score-ring__value">{value}<span class="score-ring__pct">%</span></span>
+    <span class="score-ring__label">{label}</span>
+    <span class="score-ring__caption">{caption}</span>
+  </div>
+</div>
+
+<style>
+  .score-ring {
+    position: relative;
+    width: 10.5rem;
+    height: 10.5rem;
+    flex-shrink: 0;
+  }
+
+  .score-ring__svg {
+    display: block;
+  }
+
+  .score-ring__track {
+    stroke: var(--color-border);
+  }
+
+  .score-ring__fill {
+    stroke: var(--color-sos);
+    transition: stroke-dashoffset 0.8s ease;
+  }
+
+  .score-ring--muted .score-ring__fill {
+    stroke: color-mix(in srgb, var(--color-text) 55%, var(--color-muted));
+  }
+
+  .score-ring__center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0.5rem;
+    gap: 0.1rem;
+  }
+
+  .score-ring__value {
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .score-ring__pct {
+    font-size: 1.1rem;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+
+  .score-ring__label {
+    margin-top: 0.35rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .score-ring__caption {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: var(--color-muted);
+    text-transform: lowercase;
+  }
+</style>

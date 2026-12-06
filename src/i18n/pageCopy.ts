@@ -1,10 +1,9 @@
 import type { Locale } from './locales';
 import type { RouteId } from './messages';
 
-/** Working slogan from the vault. Turkish keeps the same help-to-sell intent. */
 export const slogan: Record<Locale, string> = {
-  en: 'Kiosos — to help you sell.',
-  tr: 'Kiosos — satışta yardım.',
+  en: 'Kiosos — master know-how meets the details that run your shop.',
+  tr: 'Kiosos — ustanın bilgisi, işinizin önemli detaylarıyla buluşur.',
 };
 
 export type Point = {
@@ -60,460 +59,285 @@ const contactLinks: ContactLink[] = [
 ];
 
 const enPages: Record<Exclude<RouteId, 'home'>, RichPageCopy> = {
-  product: {
-    title: 'Sales help',
-    description:
-      'Sales help suggests the next product while someone is buying — a stronger offer, or something that goes with what they already chose.',
-    heading: 'Sales help',
-    tagline: 'The next product. At the right moment.',
-    sections: [
-      {
-        id: 'problem',
-        kicker: 'The gap',
-        statement: 'You have the products. The next sale is harder.',
-        body: 'Big shops spend years on the extra item in the basket. We do that job for you — between what you sell and the shop you already run.',
-      },
-      {
-        id: 'what',
-        kicker: 'How it works',
-        statement: 'See the moment. Suggest the product.',
-        body: 'Not a chat box, and not a web search. We look at what the customer is doing and offer the product that fits.',
-        points: [
-          { title: 'What we read', text: 'Name, type, description, price, and the details you already keep.' },
-          { title: 'What you get', text: 'A short list, in the order most likely to sell.' },
-          { title: 'The moment', text: 'The basket, or one product in hand, turned into a suggestion.' },
-        ],
-      },
-      {
-        id: 'intents',
-        kicker: 'What you can ask',
-        statement: 'Ask for the sale. Get a short list.',
-        points: [
-          { title: 'Basket', text: 'What they already chose — a few suggestions before they pay.' },
-          { title: 'A better offer', text: 'One product in hand — a stronger choice, plus things that go with it.' },
-        ],
-      },
-      {
-        id: 'boundary',
-        kicker: 'The line',
-        statement: 'We help you sell what you already have.',
-        body: 'You keep the record of products and orders. We only help with the suggestion.',
-        points: [
-          { title: 'We do', text: 'Pick the next product to offer.' },
-          { title: 'We don’t', text: 'Run your books, replace your shop, or search the open web.' },
-        ],
-      },
-    ],
-    ctas: [
-      { label: 'Spot', route: 'spot' },
-      { label: 'Kiosk', route: 'kiosk' },
-      { label: 'Talk to us', route: 'contact' },
-    ],
-  },
-  spot: {
-    title: 'Spot',
-    description:
-      'Spot is a QR menu and loyalty, together, for cafés and similar places. Customers order at spot.kiosos.com.',
-    heading: 'Spot',
-    tagline: 'Scan. Order. Come back.',
-    sections: [
-      {
-        id: 'bundle',
-        kicker: 'One product',
-        statement: 'Menu and loyalty. Same place. Same customer.',
-        body: 'One monthly plan for cafés first. Not a menu app plus a stamp app.',
-        points: [
-          { title: 'QR menu', text: 'Customers scan, look through the products, and order from the table.' },
-          { title: 'Loyalty', text: 'Stamps, rewards, and return visits, tied to the same place.' },
-        ],
-      },
-      {
-        id: 'saas',
-        kicker: 'How you buy it',
-        statement: 'A monthly plan. Clear from day one.',
-        body: 'You pay each month, with room to grow. The price comes with the product — a subscription, not a one-off project.',
-      },
-      {
-        id: 'bridge',
-        kicker: 'Why it exists',
-        statement: 'A real place today. Smarter selling later.',
-        body: 'Spot pays its way while sales help grows up. Menus, orders, and loyalty are set up so that help can use them later.',
-      },
-      {
-        id: 'where',
-        kicker: 'Where it lives',
-        statement: 'spot.kiosos.com',
-        statementHref: 'https://spot.kiosos.com',
-        body: 'The story stays on this site. Owners and customers use Spot on its own address.',
-      },
-    ],
-    ctas: [
-      { label: 'Sales help', route: 'product' },
-      { label: 'Talk to us', route: 'contact' },
-    ],
-  },
-  kiosk: {
-    title: 'Kiosk',
-    description:
-      'Kiosk puts sales help in the venue — a self-serve or counter screen that suggests the next product where customers pay.',
-    heading: 'Kiosk',
-    tagline: 'Help, where they pay.',
-    sections: [
-      {
-        id: 'purpose',
-        kicker: 'Why a kiosk',
-        statement: 'The suggestion, where money changes hands.',
-        body: 'The same help as in an online shop, on a screen in the room. You get the selling, without building the screen yourself.',
-      },
-      {
-        id: 'experience',
-        kicker: 'What customers meet',
-        statement: 'A quiet nudge. The right next product.',
-        body: 'A fixed screen or a tablet at the counter. The same suggestions as everywhere else. Helpful — not a chat character.',
-        points: [
-          { title: 'The moment', text: 'What they have chosen so far shapes the suggestion.' },
-          { title: 'Handoff', text: 'Paying stays with you. Kiosk is not your product list of record.' },
-        ],
-      },
-      {
-        id: 'not-spot',
-        kicker: 'Not Spot',
-        statement: 'Spot runs the place. Kiosk helps the sale.',
-        body: 'Spot is the menu and the loyalty. Kiosk is the suggestion at the counter. Both can live in a café. They are not the same product.',
-      },
-      {
-        id: 'where',
-        kicker: 'Planned home',
-        statement: 'kiosk.kiosos.com',
-        body: 'After sales help itself is ready.',
-      },
-    ],
-    ctas: [
-      { label: 'Sales help', route: 'product' },
-      { label: 'Spot', route: 'spot' },
-      { label: 'Talk to us', route: 'contact' },
-    ],
-  },
   about: {
     title: 'About',
     description:
-      'Kiosos is Kio plus a call for help — sales help, a venue menu, and a counter screen that help you sell.',
+      'Kiosos builds AI for workshops and trades — where master know-how and the details of the job matter.',
     heading: 'About',
-    tagline: 'Kio. Here when the sale is hard.',
+    tagline: 'Help where the work is hard.',
     sections: [
       {
         id: 'name',
         kicker: 'The name',
-        statement: 'Help is in the spelling.',
-        body: 'Kiosos is Kio, and SOS. SOS means help — show up when selling gets hard, not another empty screen.',
+        statement: 'Kio and SOS — help in the spelling.',
+        body: 'Kiosos is built to show up when the job is tough: on the bench, not in a slide deck.',
       },
       {
-        id: 'estate',
-        kicker: 'What we make',
-        statement: 'One kind of help. A few places it lives.',
-        body: 'Sales help sits between your products and the sale. Spot keeps a place running. Kiosk and shop add-ons put the same suggestion where people already buy.',
-        points: [
-          { title: 'Sales help', text: 'The next product, at the right moment.' },
-          { title: 'Spot', text: 'QR menu and loyalty. A monthly plan.' },
-          { title: 'Kiosk', text: 'In the room. The same idea as a shop add-on.' },
-        ],
+        id: 'company',
+        kicker: 'What we do',
+        statement: 'AI that fits the shop.',
+        body: 'We connect what your best people know with what everyone on the floor needs — starting with ÇırakAI for workshops and repair trades.',
       },
       {
         id: 'kio',
         kicker: 'The mark',
         statement: 'Meet Kio.',
-        body: 'A black smiley: one eye winks, one stays open, a half-circle smile. The face of helpful selling — not a chat character.',
+        body: 'A wink and a smile — practical help, not a chat toy.',
       },
     ],
     ctas: [
-      { label: 'Mission', route: 'mission' },
+      { label: 'Our mission', route: 'mission' },
       { label: 'Contact', route: 'contact' },
     ],
   },
   mission: {
     title: 'Mission',
-    description: 'The mission is to help you sell — the next product, offered where people already are.',
+    description:
+      'Kiosos keeps craft knowledge in the workshop — so expertise stays when people move on.',
     heading: 'Mission',
-    tagline: 'To help you sell.',
+    tagline: 'The know-how stays on the floor.',
     sections: [
       {
         id: 'why',
-        kicker: 'Why',
-        statement: 'The products are easy. The moment is not.',
-        body: 'Most businesses are not short of products. They miss the next one. We build so you can offer it without a large tech team.',
+        kicker: 'The problem',
+        statement: 'When the usta leaves, the answers go too.',
+        body: 'In small shops, the hardest fixes live in memory — who fixed it last time, where the tool is, what changed on the bench. We build so that knowledge is still there tomorrow.',
       },
       {
         id: 'how',
-        kicker: 'How',
-        statement: 'One suggestion. Every place you sell.',
-        body: 'Learn the products. Watch the sale. Hand the suggestion to the shop, the café, or the counter.',
-        points: [
-          { title: 'Sales help', text: 'Where the suggestion comes from.' },
-          { title: 'Spot', text: 'Income now. Real menus. Context for later.' },
-          { title: 'The line', text: 'Not your accounts, your payments, or a general search.' },
-        ],
+        kicker: 'Our answer',
+        statement: 'Ask the workshop, not the manual.',
+        body: 'ÇırakAI turns what the camera sees into memory you can question in plain language — built for trades, starting with your phone.',
       },
       {
-        id: 'tone',
-        kicker: 'Tone',
-        statement: 'A nudge. Not an alarm.',
-        body: 'SOS means help. Supportive, about the sale, never panic.',
+        id: 'promise',
+        kicker: 'Our promise',
+        statement: 'Serious AI. Real benches.',
+        body: 'We test our work before we ask you to trust it. Details on the Benchmark page; the product story on ÇırakAI.',
       },
     ],
     ctas: [
-      { label: 'Sales help', route: 'product' },
-      { label: 'Get in touch', route: 'contact' },
+      { label: 'ÇırakAI', route: 'cirakai' },
+      { label: 'Contact', route: 'contact' },
+    ],
+  },
+  benchmark: {
+    title: 'Benchmark',
+    description:
+      'Kiosos spatial benchmark — first results on how leading AI handles real spatial questions.',
+    heading: 'Benchmark',
+    tagline: 'Tested before we ask you to rely on it.',
+    sections: [
+      {
+        id: 'why',
+        kicker: 'For you',
+        statement: 'You deserve AI that understands space.',
+        body: 'We run our own spatial tests in the open — so what we build for your workshop stands on facts you can see below.',
+      },
+    ],
+    ctas: [
+      { label: 'ÇırakAI', route: 'cirakai' },
+      { label: 'Contact', route: 'contact' },
+    ],
+  },
+  cirakai: {
+    title: 'ÇırakAI',
+    description:
+      'ÇırakAI — workshop memory from your phone. Ask where things are, how a job was done, and what changed on the bench.',
+    heading: 'ÇırakAI',
+    tagline: 'The bench remembers what matters.',
+    sections: [
+      {
+        id: 'idea',
+        kicker: 'What you get',
+        statement: 'Point the phone. Ask in your words.',
+        body: 'ÇırakAI builds a spatial memory from live video — so anyone on the team can find answers the usta used to carry in their head.',
+      },
+      {
+        id: 'who',
+        kicker: 'Who it is for',
+        statement: 'Repair shops. Fabrication. Small teams.',
+        body: 'Built for industrial SMEs where expertise is scarce and every minute on the bench counts.',
+        points: [
+          { title: 'Start on the phone', text: 'No heavy setup on day one — use what you already carry.' },
+          { title: 'Workshop language', text: 'Tools, bays, jobs — not office small talk.' },
+          { title: 'Team memory', text: 'Onboard faster; fewer repeat mistakes.' },
+        ],
+      },
+      {
+        id: 'today',
+        kicker: 'Today',
+        statement: 'Early access is opening soon.',
+        body: 'We are preparing the first demos with real workshops. Write to us if you want to be among the first to try it.',
+      },
+    ],
+    ctas: [
+      { label: 'Contact', route: 'contact' },
+      { label: 'Our mission', route: 'mission' },
     ],
   },
   contact: {
     title: 'Contact',
-    description: 'Write to us about sales help, Spot, Kiosk, or working together.',
+    description: 'Talk to Kiosos about ÇırakAI, a pilot in your workshop, or a simple question.',
     heading: 'Contact',
-    tagline: 'Tell us what you sell.',
+    tagline: 'One message is enough.',
     sections: [
       {
         id: 'reach',
-        kicker: 'Start here',
-        statement: 'A shop, a café, or a counter — one note is enough.',
-        body: 'People who run a shop, a venue, or a screen where customers buy. We read every message.',
+        kicker: 'Who should write',
+        statement: 'Shop owners, foremen, curious teams.',
+        body: 'Tell us what you make or fix and what you wish the bench could remember. We read every note.',
       },
       {
         id: 'next',
-        kicker: 'Where we are',
-        statement: 'This site first. Then Spot. Then the rest.',
-        body: 'Early notes shape what we try first — an online shop, a custom setup, or the venue itself.',
+        kicker: 'What happens next',
+        statement: 'We reply. We listen.',
+        body: 'If ÇırakAI fits your work, we will talk about a pilot — no pressure, no jargon.',
       },
     ],
-    ctas: [{ label: 'Sales help', route: 'product' }],
+    ctas: [{ label: 'ÇırakAI', route: 'cirakai' }],
     contactLinks,
   },
 };
 
 const trPages: Record<Exclude<RouteId, 'home'>, RichPageCopy> = {
-  product: {
-    title: 'Satış yardımı',
-    description:
-      'Satış yardımı, birisi alırken sıradaki ürünü önerir — daha iyi bir teklif, ya da seçtiğiyle giden bir ürün.',
-    heading: 'Satış yardımı',
-    tagline: 'Doğru ürün. Doğru an.',
-    sections: [
-      {
-        id: 'problem',
-        kicker: 'Boşluk',
-        statement: 'Ürünleriniz var. Zor olan sıradaki satış.',
-        body: 'Büyük mağazalar sepete bir ürün daha koymak için yıllarını verir. Biz o işi sizin için yaparız — sattıklarınız ile kullandığınız satış yeri arasında.',
-      },
-      {
-        id: 'what',
-        kicker: 'Nasıl',
-        statement: 'Anı gör. Ürünü öner.',
-        body: 'Sohbet kutusu değil. Web araması değil. Müşterinin ne yaptığına bakar, uyan ürünü sunarız.',
-        points: [
-          { title: 'Ne okuruz', text: 'Ad, tür, açıklama, fiyat ve zaten tuttuğunuz bilgiler.' },
-          { title: 'Ne alırsınız', text: 'Satılma ihtimaline göre sıralanmış kısa bir liste.' },
-          { title: 'An', text: 'Sepet ya da eldeki tek ürün, bir öneriye döner.' },
-        ],
-      },
-      {
-        id: 'intents',
-        kicker: 'Ne sorabilirsiniz',
-        statement: 'Satışı sorun. Kısa listeyi alın.',
-        points: [
-          { title: 'Sepet', text: 'Seçilmiş ürünler — ödemeden önce birkaç öneri.' },
-          { title: 'Daha iyi teklif', text: 'Eldeki ürün — daha güçlü bir seçenek ve onunla gidenler.' },
-        ],
-      },
-      {
-        id: 'boundary',
-        kicker: 'Sınır',
-        statement: 'Elinizdekini satmanıza yardım ederiz.',
-        body: 'Ürün ve sipariş kaydı sizde kalır. Biz yalnızca öneriye yardım ederiz.',
-        points: [
-          { title: 'Yaptığımız', text: 'Sunulacak sıradaki ürünü seçmek.' },
-          { title: 'Yapmadığımız', text: 'Hesaplarınız, mağazanızın kendisi ya da genel web araması.' },
-        ],
-      },
-    ],
-    ctas: [
-      { label: 'Spot', route: 'spot' },
-      { label: 'Kiosk', route: 'kiosk' },
-      { label: 'Bize yazın', route: 'contact' },
-    ],
-  },
-  spot: {
-    title: 'Spot',
-    description:
-      'Spot, kafeler ve benzeri mekânlar için QR menü ile sadakati bir arada sunar. Müşteriler spot.kiosos.com adresinden sipariş verir.',
-    heading: 'Spot',
-    tagline: 'Tara. Sipariş ver. Geri gel.',
-    sections: [
-      {
-        id: 'bundle',
-        kicker: 'Tek ürün',
-        statement: 'Menü ve sadakat. Aynı yer. Aynı müşteri.',
-        body: 'Önce kafeler için tek aylık plan. Ayrı bir menü uygulaması, üstüne ayrı bir damga uygulaması değil.',
-        points: [
-          { title: 'QR menü', text: 'Müşteri tarar, ürünlere bakar, masadan sipariş verir.' },
-          { title: 'Sadakat', text: 'Aynı yere bağlı damga, ödül ve tekrar geliş.' },
-        ],
-      },
-      {
-        id: 'saas',
-        kicker: 'Nasıl alınır',
-        statement: 'Aylık plan. İlk günden net.',
-        body: 'Her ay ödersiniz; mekân büyüdükçe yer açılır. Fiyat ürünle birlikte gelir — tek seferlik iş değil, abonelik.',
-      },
-      {
-        id: 'bridge',
-        kicker: 'Neden var',
-        statement: 'Bugün gerçek bir mekân. Yarın daha akıllı satış.',
-        body: 'Satış yardımı olgunlaşırken Spot kendi masrafını çıkarır. Menü, sipariş ve sadakat, o yardımın sonradan kullanabileceği şekilde durur.',
-      },
-      {
-        id: 'where',
-        kicker: 'Adres',
-        statement: 'spot.kiosos.com',
-        statementHref: 'https://spot.kiosos.com',
-        body: 'Hikâye bu sitede kalır. İşleten ve müşteri Spot’u kendi adresinde kullanır.',
-      },
-    ],
-    ctas: [
-      { label: 'Satış yardımı', route: 'product' },
-      { label: 'Bize yazın', route: 'contact' },
-    ],
-  },
-  kiosk: {
-    title: 'Kiosk',
-    description:
-      'Kiosk, satış yardımını mekâna taşır — müşterinin ödediği yerde sıradaki ürünü öneren self-servis ya da tezgâh ekranı.',
-    heading: 'Kiosk',
-    tagline: 'Yardım, ödemenin olduğu yerde.',
-    sections: [
-      {
-        id: 'purpose',
-        kicker: 'Neden kiosk',
-        statement: 'Öneri, paranın el değiştirdiği yerde.',
-        body: 'İnternetteki satış yardımının aynısı, odadaki bir ekranda. Ekranı kendiniz kurmadan satışı alırsınız.',
-      },
-      {
-        id: 'experience',
-        kicker: 'Müşteri',
-        statement: 'Sakin bir işaret. Doğru sonraki ürün.',
-        body: 'Sabit ekran ya da tezgâh tableti. Her yerdekiyle aynı öneriler. Yardımcı — sohbet karakteri değil.',
-        points: [
-          { title: 'An', text: 'O ana kadar seçtikleri, öneriyi belirler.' },
-          { title: 'Devir', text: 'Ödeme sizde kalır. Kiosk, ürün listenizin kaydı değildir.' },
-        ],
-      },
-      {
-        id: 'not-spot',
-        kicker: 'Spot değil',
-        statement: 'Spot mekânı işletir. Kiosk satışa yardım eder.',
-        body: 'Spot menü ve sadakattir. Kiosk tezgâhtaki öneridir. İkisi de bir kafede durabilir. Aynı ürün değildir.',
-      },
-      {
-        id: 'where',
-        kicker: 'Planlanan adres',
-        statement: 'kiosk.kiosos.com',
-        body: 'Satış yardımının kendisi hazır olduktan sonra.',
-      },
-    ],
-    ctas: [
-      { label: 'Satış yardımı', route: 'product' },
-      { label: 'Spot', route: 'spot' },
-      { label: 'Bize yazın', route: 'contact' },
-    ],
-  },
   about: {
     title: 'Hakkımızda',
-    description: 'Kiosos, Kio ve bir yardım çağrısıdır — satış yardımı, mekân menüsü ve tezgâh ekranı.',
+    description:
+      'Kiosos, atölye ve teknik işler için yapay zekâ geliştirir — usta bilgisi ve işin detayı burada.',
     heading: 'Hakkımızda',
-    tagline: 'Kio. Satış zorlaşınca burada.',
+    tagline: 'İş zorlaşınca yanınızda.',
     sections: [
       {
         id: 'name',
         kicker: 'İsim',
-        statement: 'Yardım, yazımın içinde.',
-        body: 'Kiosos, Kio ve SOS’tur. SOS yardım demektir — satış zorlaşınca yanınızda olmak, boş bir ekran daha değil.',
+        statement: 'Kio ve SOS — yardım yazımın içinde.',
+        body: 'Kiosos, iş zorlaştığında devreye girer: tezgâhın başında, sunumda değil.',
       },
       {
-        id: 'estate',
+        id: 'company',
         kicker: 'Ne yapıyoruz',
-        statement: 'Tek tür yardım. Birkaç yerde.',
-        body: 'Satış yardımı, ürünleriniz ile satışın arasında durur. Spot bir mekânı ayakta tutar. Kiosk ve mağaza eklentileri aynı öneriyi insanların zaten alışveriş yaptığı yere koyar.',
-        points: [
-          { title: 'Satış yardımı', text: 'Doğru anda sıradaki ürün.' },
-          { title: 'Spot', text: 'QR menü ve sadakat. Aylık plan.' },
-          { title: 'Kiosk', text: 'Odada. Bir mağaza eklentisiyle aynı fikir.' },
-        ],
+        statement: 'Atölyeye uyan yapay zekâ.',
+        body: 'En iyi çalışanlarınızın bildiğini, sahada herkesin ihtiyaç duyduğu detaylarla buluşturuyoruz — onarım ve imalat atölyeleri için ÇırakAI ile.',
       },
       {
         id: 'kio',
         kicker: 'İşaret',
         statement: 'Kio ile tanışın.',
-        body: 'Siyah bir gülümseme: bir göz kırpar, biri açık kalır, yarım daire bir tebessüm. Yardımcı satışın yüzü — sohbet karakteri değil.',
+        body: 'Bir kırpış, bir gülümseme — pratik yardım, sohbet oyuncağı değil.',
       },
     ],
     ctas: [
-      { label: 'Misyon', route: 'mission' },
+      { label: 'Misyonumuz', route: 'mission' },
       { label: 'İletişim', route: 'contact' },
     ],
   },
   mission: {
     title: 'Misyon',
-    description: 'Misyon, satışta yardımdır — sıradaki ürün, insanların zaten olduğu yerde.',
+    description:
+      'Kiosos, ustalık bilgisini atölyede tutar — insan değişse de cevaplar kaybolmasın.',
     heading: 'Misyon',
-    tagline: 'Satışta yardım.',
+    tagline: 'Bilgi tezgâhta kalsın.',
     sections: [
       {
         id: 'why',
-        kicker: 'Neden',
-        statement: 'Ürünler kolay. Zor olan andır.',
-        body: 'Çoğu işletmenin eksiği ürün değildir. Sıradaki üründür. Büyük bir teknik ekip kurmadan onu sunabilmeniz için yapıyoruz.',
+        kicker: 'Sorun',
+        statement: 'Usta gider, cevaplar da gider.',
+        body: 'Küçük atölyelerde en zor işler hafızada yaşar — geçen sefer nasıl yapıldı, alet nerede, tezgâhta ne değişti. Biz, yarın da orada olsun diye kuruyoruz.',
       },
       {
         id: 'how',
-        kicker: 'Nasıl',
-        statement: 'Tek öneri. Sattığınız her yer.',
-        body: 'Ürünleri öğreniriz. Satışa bakarız. Öneriyi mağazaya, kafeye ya da tezgâha veririz.',
-        points: [
-          { title: 'Satış yardımı', text: 'Önerinin geldiği yer.' },
-          { title: 'Spot', text: 'Bugünkü gelir. Gerçek menüler. Sonrası için bağlam.' },
-          { title: 'Sınır', text: 'Hesaplarınız, ödemeleriniz ya da genel bir arama değil.' },
-        ],
+        kicker: 'Cevabımız',
+        statement: 'Kılavuza değil, atölyeye sorun.',
+        body: 'ÇırakAI, kameranın gördüğünü sizin dilinizle sorabileceğiniz bir hafızaya dönüştürür — teknik işler için, telefonla başlar.',
       },
       {
-        id: 'tone',
-        kicker: 'Ton',
-        statement: 'Bir itme. Alarm değil.',
-        body: 'SOS yardım demektir. Destekleyici, satışa dair, panik yok.',
+        id: 'promise',
+        kicker: 'Sözümüz',
+        statement: 'Ciddi yapay zekâ. Gerçek tezgâh.',
+        body: 'Güvenmenizi istemeden önce işimizi test ederiz. Ölçümler Benchmark sayfasında; ürün hikâyesi ÇırakAI’de.',
       },
     ],
     ctas: [
-      { label: 'Satış yardımı', route: 'product' },
+      { label: 'ÇırakAI', route: 'cirakai' },
       { label: 'İletişim', route: 'contact' },
+    ],
+  },
+  benchmark: {
+    title: 'Benchmark',
+    description:
+      'Kiosos mekânsal benchmark’ı — öncü yapay zekânın gerçek mekânsal sorulardaki ilk sonuçları.',
+    heading: 'Benchmark',
+    tagline: 'Güvenmeden önce test.',
+    sections: [
+      {
+        id: 'why',
+        kicker: 'Sizin için',
+        statement: 'Mekânı anlayan yapay zekâ hak ediyorsunuz.',
+        body: 'Mekânsal testlerimizi açık yapıyoruz — atölyeniz için kurduğumuz iş, aşağıda gördüğünüz sonuçlara dayansın.',
+      },
+    ],
+    ctas: [
+      { label: 'ÇırakAI', route: 'cirakai' },
+      { label: 'İletişim', route: 'contact' },
+    ],
+  },
+  cirakai: {
+    title: 'ÇırakAI',
+    description:
+      'ÇırakAI — telefonunuzdan atölye hafızası. Alet nerede, iş nasıl yapıldı, ne değişti; kendi cümlelerinizle sorun.',
+    heading: 'ÇırakAI',
+    tagline: 'Tezgâh, önemli olanı hatırlar.',
+    sections: [
+      {
+        id: 'idea',
+        kicker: 'Ne kazanırsınız',
+        statement: 'Telefonu çevirin. Kendi dilinizle sorun.',
+        body: 'ÇırakAI canlı görüntüden mekânsal bir hafıza kurar — ekibin herkesi, ustanın kafasında taşıdığı cevaplara ulaşsın.',
+      },
+      {
+        id: 'who',
+        kicker: 'Kimler için',
+        statement: 'Onarım. İmalat. Küçük ekipler.',
+        body: 'Usta az, dakika kıymetli olan sanayi KOBİ’leri için.',
+        points: [
+          { title: 'Telefonla başlayın', text: 'İlk gün ağır kurulum yok — elinizdekiyle.' },
+          { title: 'Atölye dili', text: 'Alet, bölme, iş — ofis sohbeti değil.' },
+          { title: 'Ekip hafızası', text: 'Yeni gelen hızlı kapar; hata tekrar etmez.' },
+        ],
+      },
+      {
+        id: 'today',
+        kicker: 'Bugün',
+        statement: 'Erken erişim yakında.',
+        body: 'Gerçek atölyelerle ilk demoları hazırlıyoruz. İlk denemek isteyenler bize yazsın.',
+      },
+    ],
+    ctas: [
+      { label: 'İletişim', route: 'contact' },
+      { label: 'Misyonumuz', route: 'mission' },
     ],
   },
   contact: {
     title: 'İletişim',
-    description: 'Satış yardımı, Spot, Kiosk ya da birlikte çalışmak için bize yazın.',
+    description: 'ÇırakAI, atölyenizde pilot veya kısa bir soru için Kiosos’a yazın.',
     heading: 'İletişim',
-    tagline: 'Ne sattığınızı söyleyin.',
+    tagline: 'Kısa bir mesaj yeter.',
     sections: [
       {
         id: 'reach',
-        kicker: 'Başlangıç',
-        statement: 'Mağaza, kafe ya da tezgâh — bir not yeter.',
-        body: 'Dükkânı, mekânı ya da müşterinin alışveriş ettiği ekranı işletenler. Her mesajı okuruz.',
+        kicker: 'Kim yazmalı',
+        statement: 'Atölye sahipleri, ustalar, meraklı ekipler.',
+        body: 'Ne ürettiğinizi veya tamir ettiğinizi, tezgâhın neyi hatırlamasını istediğinizi yazın. Her mesajı okuyoruz.',
       },
       {
         id: 'next',
-        kicker: 'Neredeyiz',
-        statement: 'Önce bu site. Sonra Spot. Sonra gerisi.',
-        body: 'Erken notlar, ilk denemeyi şekillendirir — internet mağazası, özel bir kurulum ya da mekânın kendisi.',
+        kicker: 'Sonra ne olur',
+        statement: 'Döneriz. Dinleriz.',
+        body: 'ÇırakAI işinize uyuyorsa pilot konuşuruz — baskı yok, jargon yok.',
       },
     ],
-    ctas: [{ label: 'Satış yardımı', route: 'product' }],
+    ctas: [{ label: 'ÇırakAI', route: 'cirakai' }],
     contactLinks,
   },
 };
@@ -521,63 +345,65 @@ const trPages: Record<Exclude<RouteId, 'home'>, RichPageCopy> = {
 export const homeCopy: Record<Locale, HomeCopy> = {
   en: {
     description:
-      'Kiosos helps you sell the next product — a suggestion while someone is buying, a QR menu for venues, and a counter screen.',
-    headlineBefore: 'to ',
-    headlineAccent: 'help',
-    headlineAfter: ' you sell.',
-    intro: 'A simple way to suggest the next product while someone is buying.',
-    exploreLabel: 'Products',
+      'Kiosos brings master know-how and the details that run your shop together with AI — starting with ÇırakAI.',
+    headlineBefore: 'Your bench, ',
+    headlineAccent: 'remembered',
+    headlineAfter: '.',
+    intro:
+      'We bring master know-how and what matters in your shop together with AI.',
+    exploreLabel: 'Explore',
     cards: [
       {
-        route: 'product',
-        kicker: 'Shops',
-        title: 'Sales help',
-        blurb: 'Suggest a better next product, or one that goes with what they already chose.',
+        route: 'cirakai',
+        kicker: 'Product',
+        title: 'ÇırakAI',
+        blurb: 'Workshop memory on your phone — ask the bench, not the usta’s head.',
       },
       {
-        route: 'spot',
-        kicker: 'Venues',
-        title: 'Spot',
-        blurb: 'QR menu and loyalty. One monthly plan.',
+        route: 'mission',
+        kicker: 'Why',
+        title: 'Mission',
+        blurb: 'Keep craft knowledge on the floor when people move on.',
       },
       {
-        route: 'kiosk',
-        kicker: 'At the counter',
-        title: 'Kiosk',
-        blurb: 'The same help, where the customer is paying.',
+        route: 'benchmark',
+        kicker: 'Trust',
+        title: 'Benchmark',
+        blurb: 'First open results — about eight in ten, then harder scenes bite.',
       },
     ],
-    missionLinkLabel: 'Mission',
+    missionLinkLabel: 'Our mission',
   },
   tr: {
     description:
-      'Kiosos satışta yardım eder — alışveriş sırasında öneri, mekânlar için QR menü ve tezgâh ekranı.',
-    headlineBefore: 'satışta ',
-    headlineAccent: 'yardım',
+      'Kiosos, ustanın bilgisi ve işinizin önemli detaylarını yapay zeka ile buluşturur — ÇırakAI ile.',
+    headlineBefore: 'Tezgâhınız ',
+    headlineAccent: 'hatırlansın',
     headlineAfter: '.',
-    intro: 'Birisi alırken, sıradaki ürünü önermenin sade yolu.',
-    exploreLabel: 'Ürünler',
+    intro:
+      'Ustanın bilgisi ve işinizin önemli detaylarını yapay zeka ile buluşturuyoruz.',
+    exploreLabel: 'Keşfet',
     cards: [
       {
-        route: 'product',
-        kicker: 'Mağazalar',
-        title: 'Satış yardımı',
-        blurb: 'Daha uygun bir sonraki ürünü, ya da elindekine uyan bir ürünü önerir.',
+        route: 'cirakai',
+        kicker: 'Ürün',
+        title: 'ÇırakAI',
+        blurb: 'Telefondan atölye hafızası — cevabı ustadan değil, tezgâhtan alın.',
       },
       {
-        route: 'spot',
-        kicker: 'Mekânlar',
-        title: 'Spot',
-        blurb: 'QR menü ve sadakat. Tek aylık plan.',
+        route: 'mission',
+        kicker: 'Neden',
+        title: 'Misyon',
+        blurb: 'Usta bilgisi, insan değişince kaybolmasın.',
       },
       {
-        route: 'kiosk',
-        kicker: 'Tezgâhta',
-        title: 'Kiosk',
-        blurb: 'Aynı yardım, müşterinin ödeme yaptığı yerde.',
+        route: 'benchmark',
+        kicker: 'Güven',
+        title: 'Benchmark',
+        blurb: 'İlk açık sonuçlar — on bire yakın, zor sahnede düşüyor.',
       },
     ],
-    missionLinkLabel: 'Misyon',
+    missionLinkLabel: 'Misyonumuz',
   },
 };
 
