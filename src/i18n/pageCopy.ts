@@ -2,8 +2,8 @@ import type { Locale } from './locales';
 import type { RouteId } from './messages';
 
 export const slogan: Record<Locale, string> = {
-  en: 'Kiosos — master know-how meets the details that run your shop.',
-  tr: 'Kiosos — ustanın bilgisi, işinizin önemli detaylarıyla buluşur.',
+  en: 'AI research. Frontier deployed engineering.',
+  tr: 'Yapay zekâ araştırması. Sahada çalışan ileri mühendislik.',
 };
 
 export type Point = {
@@ -40,21 +40,78 @@ export type RichPageCopy = {
   contactLinks?: ContactLink[];
 };
 
+export type PanelTag = {
+  id: string;
+  xyz?: string;
+  quiet?: boolean;
+};
+
+export type PanelTick = {
+  label: string;
+  active?: boolean;
+};
+
+export type PanelCopy = {
+  exampleLabel: string;
+  clock: string;
+  query: string;
+  answer: string;
+  meta: string;
+  tags: PanelTag[];
+  ticks: PanelTick[];
+};
+
+export type ScrubObjectId = 'vise' | 'wrench' | 'can' | 'caliper';
+
+export type ScrubCopy = {
+  kicker: string;
+  statement: string;
+  body: string;
+  exampleLabel: string;
+  early: string;
+  late: string;
+  sliderLabel: string;
+  moved: string;
+  appeared: string;
+  removed: string;
+  still: string;
+  readoutEarly: string;
+  readoutLate: string;
+  objects: Record<ScrubObjectId, string>;
+};
+
 export type HomeCopy = {
   description: string;
-  headlineBefore: string;
-  headlineAccent: string;
-  headlineAfter: string;
-  intro: string;
-  exploreLabel: string;
-  cards: { route: RouteId; kicker: string; title: string; blurb: string }[];
+  kicker: string;
+  headline: string;
+  subhead: string;
+  ctaPrimary: string;
+  ctaSecondary: string;
+  panel: PanelCopy;
+  pipelineKicker: string;
+  pipeline: string[];
+  buildKicker: string;
+  buildStatement: string;
+  buildBody: string;
+  researchTitle: string;
+  researchText: string;
+  researchLink: string;
+  productTitle: string;
+  productText: string;
+  productLink: string;
+  stepsKicker: string;
+  stepsStatement: string;
+  steps: { title: string; text: string }[];
+  scrub: ScrubCopy;
+  credibilityKicker: string;
+  credibilityStatement: string;
+  credibilityBody: string;
+  credibilityLink: string;
   missionLinkLabel: string;
 };
 
 const contactLinks: ContactLink[] = [
-  { label: 'contact@osware.org', href: 'mailto:contact@osware.org' },
   { label: 'contact@kiosos.com', href: 'mailto:contact@kiosos.com' },
-  { label: 'osware.org', href: 'https://osware.org' },
   { label: '+90 551 469 5665', href: 'tel:+905514695665' },
 ];
 
@@ -62,27 +119,27 @@ const enPages: Record<Exclude<RouteId, 'home'>, RichPageCopy> = {
   about: {
     title: 'About',
     description:
-      'Kiosos builds AI for workshops and trades — where master know-how and the details of the job matter.',
+      'Kiosos is an AI research and frontier deployed engineering company. We measure spatial understanding, then ship it in ÇırakAI.',
     heading: 'About',
-    tagline: 'Help where the work is hard.',
+    tagline: 'Research, then a product that runs.',
     sections: [
       {
-        id: 'name',
-        kicker: 'The name',
-        statement: 'Kio and SOS — help in the spelling.',
-        body: 'Kiosos is built to show up when the job is tough: on the bench, not in a slide deck.',
+        id: 'stance',
+        kicker: 'Who we are',
+        statement: 'An AI research company.',
+        body: 'We practice frontier deployed engineering: research that has to work on a workshop floor. Spatial memory is the problem we have taken on — where a thing is, what changed, and how far apart things are.',
       },
       {
-        id: 'company',
-        kicker: 'What we do',
-        statement: 'AI that fits the shop.',
-        body: 'We connect what your best people know with what everyone on the floor needs — starting with ÇırakAI for workshops and repair trades.',
+        id: 'practice',
+        kicker: 'How we work',
+        statement: 'Measure it. Then build it.',
+        body: 'We test spatial AI understanding with our own spatial benchmark, and we publish what we find. ÇırakAI is the product that research feeds. A phone stream becomes a metric 3D scene, then a memory of objects, positions, and change.',
       },
       {
-        id: 'kio',
-        kicker: 'The mark',
-        statement: 'Meet Kio.',
-        body: 'A wink and a smile — practical help, not a chat toy.',
+        id: 'floor',
+        kicker: 'Where it lands',
+        statement: 'Built for the bench.',
+        body: 'We are building for repair shops, fabrication floors, and small teams — places where the answer has to name an object, a place, and a time. ÇırakAI is that product.',
       },
     ],
     ctas: [
@@ -143,15 +200,15 @@ const enPages: Record<Exclude<RouteId, 'home'>, RichPageCopy> = {
   cirakai: {
     title: 'ÇırakAI',
     description:
-      'ÇırakAI — workshop memory from your phone. Ask where things are, how a job was done, and what changed on the bench.',
+      'ÇırakAI — workshop memory from your phone. Ask where things are, what changed, and how far apart they are.',
     heading: 'ÇırakAI',
-    tagline: 'The bench remembers what matters.',
+    tagline: 'Pan your phone. Ask your workshop.',
     sections: [
       {
         id: 'idea',
-        kicker: 'What you get',
-        statement: 'Point the phone. Ask in your words.',
-        body: 'ÇırakAI builds a spatial memory from live video — so anyone on the team can find answers the usta used to carry in their head.',
+        kicker: 'The problem',
+        statement: 'When the usta leaves, the answers go too.',
+        body: 'ÇırakAI builds a spatial memory from live video — so everyone on the team can reach the answers the usta used to carry in their head.',
       },
       {
         id: 'who',
@@ -168,7 +225,7 @@ const enPages: Record<Exclude<RouteId, 'home'>, RichPageCopy> = {
         id: 'today',
         kicker: 'Today',
         statement: 'Early access is opening soon.',
-        body: 'We are preparing the first demos with real workshops. Write to us if you want to be among the first to try it.',
+        body: 'We are preparing the first demos. Write to us if you want to try it.',
       },
     ],
     ctas: [
@@ -178,7 +235,7 @@ const enPages: Record<Exclude<RouteId, 'home'>, RichPageCopy> = {
   },
   contact: {
     title: 'Contact',
-    description: 'Talk to Kiosos about ÇırakAI, a pilot in your workshop, or a simple question.',
+    description: 'Write to Kiosos about ÇırakAI, or with a question.',
     heading: 'Contact',
     tagline: 'One message is enough.',
     sections: [
@@ -192,7 +249,7 @@ const enPages: Record<Exclude<RouteId, 'home'>, RichPageCopy> = {
         id: 'next',
         kicker: 'What happens next',
         statement: 'We reply. We listen.',
-        body: 'If ÇırakAI fits your work, we will talk about a pilot — no pressure, no jargon.',
+        body: 'If ÇırakAI fits your work, we will write back — no pressure, no jargon.',
       },
     ],
     ctas: [{ label: 'ÇırakAI', route: 'cirakai' }],
@@ -204,27 +261,27 @@ const trPages: Record<Exclude<RouteId, 'home'>, RichPageCopy> = {
   about: {
     title: 'Hakkımızda',
     description:
-      'Kiosos, atölye ve teknik işler için yapay zekâ geliştirir — usta bilgisi ve işin detayı burada.',
+      'Kiosos, yapay zekâ araştırması ve sahada çalışan ileri mühendislik şirketidir. Mekânsal anlayışı ölçer, ÇırakAI’de ürüne çeviririz.',
     heading: 'Hakkımızda',
-    tagline: 'İş zorlaşınca yanınızda.',
+    tagline: 'Önce araştırma, sonra çalışan ürün.',
     sections: [
       {
-        id: 'name',
-        kicker: 'İsim',
-        statement: 'Kio ve SOS — yardım yazımın içinde.',
-        body: 'Kiosos, iş zorlaştığında devreye girer: tezgâhın başında, sunumda değil.',
+        id: 'stance',
+        kicker: 'Kimiz',
+        statement: 'Bir yapay zekâ araştırma şirketi.',
+        body: 'Sahada çalışan ileri mühendislik yapıyoruz: atölye zemininde işlemesi gereken araştırma. Üstlendiğimiz problem mekânsal hafıza — bir şey nerede, ne değişti, nesneler birbirinden ne kadar uzakta.',
       },
       {
-        id: 'company',
-        kicker: 'Ne yapıyoruz',
-        statement: 'Atölyeye uyan yapay zekâ.',
-        body: 'En iyi çalışanlarınızın bildiğini, sahada herkesin ihtiyaç duyduğu detaylarla buluşturuyoruz — onarım ve imalat atölyeleri için ÇırakAI ile.',
+        id: 'practice',
+        kicker: 'Nasıl çalışırız',
+        statement: 'Ölçeriz. Sonra kurarız.',
+        body: 'Mekânsal yapay zekâ anlayışını kendi mekânsal benchmark’ımızla test eder, bulduğumuzu yayınlarız. ÇırakAI, bu araştırmanın beslediği üründür. Telefon akışı metrik bir 3B sahneye, oradan nesnelerin, konumların ve değişimin hafızasına dönüşür.',
       },
       {
-        id: 'kio',
-        kicker: 'İşaret',
-        statement: 'Kio ile tanışın.',
-        body: 'Bir kırpış, bir gülümseme — pratik yardım, sohbet oyuncağı değil.',
+        id: 'floor',
+        kicker: 'Nereye oturur',
+        statement: 'Tezgâh için.',
+        body: 'Onarım atölyeleri, imalathaneler ve küçük ekipler için kuruyoruz — cevabın bir nesneyi, bir yeri ve bir zamanı adlandırması gereken yerler. ÇırakAI bu ürün.',
       },
     ],
     ctas: [
@@ -285,15 +342,15 @@ const trPages: Record<Exclude<RouteId, 'home'>, RichPageCopy> = {
   cirakai: {
     title: 'ÇırakAI',
     description:
-      'ÇırakAI — telefonunuzdan atölye hafızası. Alet nerede, iş nasıl yapıldı, ne değişti; kendi cümlelerinizle sorun.',
+      'ÇırakAI — telefonunuzdan atölye hafızası. Alet nerede, ne değişti, ne kadar uzakta; kendi cümlelerinizle sorun.',
     heading: 'ÇırakAI',
-    tagline: 'Tezgâh, önemli olanı hatırlar.',
+    tagline: 'Telefonu çevirin. Atölyenize sorun.',
     sections: [
       {
         id: 'idea',
-        kicker: 'Ne kazanırsınız',
-        statement: 'Telefonu çevirin. Kendi dilinizle sorun.',
-        body: 'ÇırakAI canlı görüntüden mekânsal bir hafıza kurar — ekibin herkesi, ustanın kafasında taşıdığı cevaplara ulaşsın.',
+        kicker: 'Sorun',
+        statement: 'Usta gider, cevaplar da gider.',
+        body: 'ÇırakAI canlı görüntüden mekânsal bir hafıza kurar — ekipteki herkes, ustanın kafasında taşıdığı cevaplara ulaşsın.',
       },
       {
         id: 'who',
@@ -310,7 +367,7 @@ const trPages: Record<Exclude<RouteId, 'home'>, RichPageCopy> = {
         id: 'today',
         kicker: 'Bugün',
         statement: 'Erken erişim yakında.',
-        body: 'Gerçek atölyelerle ilk demoları hazırlıyoruz. İlk denemek isteyenler bize yazsın.',
+        body: 'İlk demoları hazırlıyoruz. Denemek isteyenler bize yazsın.',
       },
     ],
     ctas: [
@@ -320,7 +377,7 @@ const trPages: Record<Exclude<RouteId, 'home'>, RichPageCopy> = {
   },
   contact: {
     title: 'İletişim',
-    description: 'ÇırakAI, atölyenizde pilot veya kısa bir soru için Kiosos’a yazın.',
+    description: 'ÇırakAI veya kısa bir soru için Kiosos’a yazın.',
     heading: 'İletişim',
     tagline: 'Kısa bir mesaj yeter.',
     sections: [
@@ -334,7 +391,7 @@ const trPages: Record<Exclude<RouteId, 'home'>, RichPageCopy> = {
         id: 'next',
         kicker: 'Sonra ne olur',
         statement: 'Döneriz. Dinleriz.',
-        body: 'ÇırakAI işinize uyuyorsa pilot konuşuruz — baskı yok, jargon yok.',
+        body: 'ÇırakAI işinize uyuyorsa size döneriz — baskı yok, jargon yok.',
       },
     ],
     ctas: [{ label: 'ÇırakAI', route: 'cirakai' }],
@@ -342,67 +399,193 @@ const trPages: Record<Exclude<RouteId, 'home'>, RichPageCopy> = {
   },
 };
 
+const panelTicks: PanelTick[] = [
+  { label: '09:02' },
+  { label: '11:18' },
+  { label: '14:32', active: true },
+  { label: '16:40' },
+  { label: '18:05' },
+];
+
 export const homeCopy: Record<Locale, HomeCopy> = {
   en: {
     description:
-      'Kiosos brings master know-how and the details that run your shop together with AI — starting with ÇırakAI.',
-    headlineBefore: 'Your bench, ',
-    headlineAccent: 'remembered',
-    headlineAfter: '.',
-    intro:
-      'We bring master know-how and what matters in your shop together with AI.',
-    exploreLabel: 'Explore',
-    cards: [
+      'Kiosos is an AI research and frontier deployed engineering company. ÇırakAI turns a phone camera into a spatial memory you can measure and question.',
+    kicker: 'AI research',
+    headline: 'Film it with your phone. Your workshop becomes a memory you can measure and question.',
+    subhead:
+      'Kiosos is an AI research and frontier deployed engineering company. Our product, ÇırakAI, turns a phone camera stream into a metric 3D scene, builds a spatial memory that tracks change over time, and answers questions like where a tool is, what changed and how far apart things are, from that memory.',
+    ctaPrimary: 'Explore ÇırakAI',
+    ctaSecondary: 'Benchmark results',
+    panel: {
+      exampleLabel: 'Example',
+      clock: 't = 14:32:08',
+      query: '“Where is the torque wrench?”',
+      answer: 'On the tool wall, beside the bench.',
+      meta: 'Example · frame 214 · t = 14:32:08',
+      tags: [
+        { id: 'obj_id 03', quiet: true },
+        { id: 'obj_id 07', xyz: 'x 1.42\ny 0.86\nz 1.10 (m)' },
+        { id: 'obj_id 12', quiet: true },
+      ],
+      ticks: panelTicks,
+    },
+    pipelineKicker: 'Architecture',
+    pipeline: [
+      'Phone stream',
+      'Metric 3D reconstruction',
+      'Time-indexed spatial memory',
+      'On-demand relation layer',
+      'LLM query',
+    ],
+    buildKicker: 'What we build',
+    buildStatement: 'We do the research. Then we turn it into a product that runs.',
+    buildBody:
+      'We measure spatial AI understanding with our own spatial benchmark. ÇırakAI is the product that research feeds.',
+    researchTitle: 'Spatial benchmark',
+    researchText:
+      'Our benchmark measures whether a model actually understands space. We publish the results.',
+    researchLink: 'Read the benchmark',
+    productTitle: 'ÇırakAI',
+    productText:
+      'It stores objects, positions, and change over time. Where something is, what moved, and how far apart — those relations are computed on demand from the stored records.',
+    productLink: 'Explore ÇırakAI',
+    stepsKicker: 'How it works',
+    stepsStatement: 'One question, four steps.',
+    steps: [
       {
-        route: 'cirakai',
-        kicker: 'Product',
-        title: 'ÇırakAI',
-        blurb: 'Workshop memory on your phone — ask the bench, not the usta’s head.',
+        title: 'Capture',
+        text: 'Film the workshop with a phone. That stream is the raw record.',
       },
       {
-        route: 'mission',
-        kicker: 'Why',
-        title: 'Mission',
-        blurb: 'Keep craft knowledge on the floor when people move on.',
+        title: 'Metric 3D',
+        text: 'We reconstruct the scene in metric 3D. A single reference measurement locks the scale.',
       },
       {
-        route: 'benchmark',
-        kicker: 'Trust',
-        title: 'Benchmark',
-        blurb: 'First open results — about eight in ten, then harder scenes bite.',
+        title: 'Time memory',
+        text: 'The memory tracks what moved, what was added, and what was removed, and keeps the timestamp.',
+      },
+      {
+        title: 'Question',
+        text: 'Ask in plain language. The answer is read from stored records and cites the timestamp and frame.',
       },
     ],
+    scrub: {
+      kicker: 'Time',
+      statement: 'Same bench. Two times.',
+      body: 'An illustration of a memory marking what moved, what appeared, and what was removed between two timestamps.',
+      exampleLabel: 'Example',
+      early: '09:10',
+      late: '15:40',
+      sliderLabel: 'Example time',
+      moved: 'Moved',
+      appeared: 'Appeared',
+      removed: 'Removed',
+      still: 'Still',
+      readoutEarly: '09:10 · wrench on the left of the bench, oil can in place.',
+      readoutLate: '15:40 · wrench has moved, caliper appeared, oil can removed.',
+      objects: {
+        vise: 'Vise',
+        wrench: 'Torque wrench',
+        can: 'Oil can',
+        caliper: 'Caliper',
+      },
+    },
+    credibilityKicker: 'Engineering goal',
+    credibilityStatement: 'Answers that don’t invent measurements.',
+    credibilityBody:
+      'We aim to ground geometric and temporal answers in stored coordinates and timestamps. A distance, a change, or a time should trace back to a record. The Benchmark page shows how we measure spatial understanding.',
+    credibilityLink: 'Benchmark results',
     missionLinkLabel: 'Our mission',
   },
   tr: {
     description:
-      'Kiosos, ustanın bilgisi ve işinizin önemli detaylarını yapay zeka ile buluşturur — ÇırakAI ile.',
-    headlineBefore: 'Tezgâhınız ',
-    headlineAccent: 'hatırlansın',
-    headlineAfter: '.',
-    intro:
-      'Ustanın bilgisi ve işinizin önemli detaylarını yapay zeka ile buluşturuyoruz.',
-    exploreLabel: 'Keşfet',
-    cards: [
+      'Kiosos, yapay zekâ araştırması ve sahada çalışan ileri mühendislik üzerine kurulu bir şirkettir. ÇırakAI, telefon kamerasını ölçülebilir bir mekânsal hafızaya çevirir.',
+    kicker: 'Yapay zekâ araştırması',
+    headline: 'Telefonla çekin. Atölyeniz ölçülebilir, sorgulanabilir bir hafızaya dönüşsün.',
+    subhead:
+      'Kiosos, yapay zekâ araştırması ve sahada çalışan ileri mühendislik üzerine kurulu bir şirket. Geliştirdiğimiz ÇırakAI, telefon kamerasından gelen görüntüyü metrik 3B sahneye çevirir, zaman içinde değişen bir mekânsal hafıza kurar ve ‘alet nerede, ne değişti, ne kadar uzakta’ sorularını bu hafızadan cevaplar.',
+    ctaPrimary: 'ÇırakAI’yi keşfet',
+    ctaSecondary: 'Benchmark sonuçları',
+    panel: {
+      exampleLabel: 'Örnek',
+      clock: 't = 14:32:08',
+      query: '“Tork anahtarı nerede?”',
+      answer: 'Alet duvarında, tezgâhın yanında.',
+      meta: 'Örnek · kare 214 · t = 14:32:08',
+      tags: [
+        { id: 'obj_id 03', quiet: true },
+        { id: 'obj_id 07', xyz: 'x 1.42\ny 0.86\nz 1.10 (m)' },
+        { id: 'obj_id 12', quiet: true },
+      ],
+      ticks: panelTicks,
+    },
+    pipelineKicker: 'Mimari',
+    pipeline: [
+      'Telefon akışı',
+      'Metrik 3B rekonstrüksiyon',
+      'Zaman-indeksli mekânsal hafıza',
+      'İstek üzerine ilişki katmanı',
+      'LLM sorgusu',
+    ],
+    buildKicker: 'Ne kuruyoruz',
+    buildStatement: 'Araştırma yapıyoruz. Sonra onu çalışan bir ürüne dönüştürüyoruz.',
+    buildBody:
+      'Mekânsal yapay zekâ anlayışını kendi mekânsal benchmark’ımızla ölçüyoruz. ÇırakAI, bu araştırmanın beslediği ürün.',
+    researchTitle: 'Mekânsal benchmark',
+    researchText:
+      'Benchmark’ımız, bir modelin mekânı gerçekten anlayıp anlamadığını ölçer. Sonuçları yayınlarız.',
+    researchLink: 'Benchmark’ı oku',
+    productTitle: 'ÇırakAI',
+    productText:
+      'Nesneleri, konumları ve zaman içindeki değişimi saklar. Nerede, ne taşındı, ne kadar uzakta — bu ilişkiler saklanan kayıtlardan, sorulunca hesaplanır.',
+    productLink: 'ÇırakAI’yi keşfet',
+    stepsKicker: 'Nasıl çalışır',
+    stepsStatement: 'Bir soru, dört adım.',
+    steps: [
       {
-        route: 'cirakai',
-        kicker: 'Ürün',
-        title: 'ÇırakAI',
-        blurb: 'Telefondan atölye hafızası — cevabı ustadan değil, tezgâhtan alın.',
+        title: 'Çekim',
+        text: 'Atölyeyi telefonla çekin. Bu akış, ham kayıttır.',
       },
       {
-        route: 'mission',
-        kicker: 'Neden',
-        title: 'Misyon',
-        blurb: 'Usta bilgisi, insan değişince kaybolmasın.',
+        title: 'Metrik 3B',
+        text: 'Sahneyi metrik 3B olarak yeniden kurarız. Tek bir referans ölçümü ölçeği kilitler.',
       },
       {
-        route: 'benchmark',
-        kicker: 'Güven',
-        title: 'Benchmark',
-        blurb: 'İlk açık sonuçlar — on bire yakın, zor sahnede düşüyor.',
+        title: 'Zaman hafızası',
+        text: 'Hafıza, taşınan, eklenen ve kalkan nesneleri izler; zaman damgasını tutar.',
+      },
+      {
+        title: 'Soru',
+        text: 'Sade dille sorun. Cevap saklanan kayıtlardan okunur ve zaman damgası ile kareyi belirtir.',
       },
     ],
+    scrub: {
+      kicker: 'Zaman',
+      statement: 'Aynı tezgâh. İki saat.',
+      body: 'İki zaman damgası arasında neyin taşındığını, neyin belirdiğini ve neyin kalktığını işaretleyen bir hafıza çizimi.',
+      exampleLabel: 'Örnek',
+      early: '09:10',
+      late: '15:40',
+      sliderLabel: 'Örnek zaman',
+      moved: 'Taşındı',
+      appeared: 'Belirdi',
+      removed: 'Kalktı',
+      still: 'Duruyor',
+      readoutEarly: '09:10 · tork anahtarı tezgâhın solunda, yağdanlık yerinde.',
+      readoutLate: '15:40 · tork anahtarı taşındı, kumpas belirdi, yağdanlık kalktı.',
+      objects: {
+        vise: 'Mengene',
+        wrench: 'Tork anahtarı',
+        can: 'Yağdanlık',
+        caliper: 'Kumpas',
+      },
+    },
+    credibilityKicker: 'Mühendislik hedefi',
+    credibilityStatement: 'Ölçüyü uydurmayan cevaplar.',
+    credibilityBody:
+      'Geometrik ve zamansal cevapları, saklanan koordinatlara ve zaman damgalarına dayandırmayı hedefliyoruz. Bir mesafe, bir değişim veya bir an, bir kayda bağlanmalı. Mekânsal anlayışı nasıl ölçtüğümüz Benchmark sayfasında.',
+    credibilityLink: 'Benchmark sonuçları',
     missionLinkLabel: 'Misyonumuz',
   },
 };

@@ -1,0 +1,117 @@
+---
+type Props = {
+  kicker: string;
+  steps: string[];
+};
+
+const { kicker, steps } = Astro.props;
+---
+
+<section class="pipe-wrap" aria-labelledby="pipeline-label">
+  <div class="pipe-inner">
+    <h2 id="pipeline-label" class="kicker">{kicker}</h2>
+    <ol class="pipe">
+      {
+        steps.map((step, index) => (
+          <li>
+            <span class="n">{String(index + 1).padStart(2, '0')}</span>
+            <span class="label">{step}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .pipe-wrap {
+    border-block: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--color-text) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-text) 7%, transparent) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .pipe-inner {
+    width: min(72rem, calc(100% - 2.5rem));
+    margin-inline: auto;
+    padding: 1.35rem 0 1.5rem;
+  }
+
+  .kicker {
+    margin: 0 0 0.85rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .pipe {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pipe li {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.65rem;
+    align-items: baseline;
+    padding: 0.72rem 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .pipe li:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .n {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--color-text);
+  }
+
+  .label {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+  }
+
+  @media (min-width: 900px) {
+    .pipe {
+      flex-direction: row;
+      align-items: stretch;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .pipe li,
+    .pipe li:last-child {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.45rem;
+      padding: 0.85rem 1rem 0.15rem 0;
+      border-top: none;
+      border-bottom: none;
+    }
+
+    .pipe li + li {
+      padding-left: 1rem;
+      box-shadow: inset 1px 0 0 var(--color-border);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pipe li {
+      transition: none;
+    }
+  }
+</style>

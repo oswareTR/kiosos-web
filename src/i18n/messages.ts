@@ -47,9 +47,9 @@ type Messages = {
 export const messages: Record<Locale, Messages> = {
   en: {
     site: {
-      title: 'Kiosos — AI for the workshop',
+      title: 'Kiosos — AI research and frontier engineering',
       description:
-        'Master know-how and the details that run your shop — together with AI. ÇırakAI workshop memory, from your phone.',
+        'Kiosos is an AI research and frontier deployed engineering company. ÇırakAI turns a phone camera into a spatial memory you can measure and question.',
     },
     nav: {
       site: 'Site',
@@ -83,9 +83,9 @@ export const messages: Record<Locale, Messages> = {
   },
   tr: {
     site: {
-      title: 'Kiosos — atölye için yapay zekâ',
+      title: 'Kiosos — yapay zekâ araştırması ve ileri mühendislik',
       description:
-        'Ustanın bilgisi ve işinizin önemli detayları — yapay zeka ile. Telefondan atölye hafızası: ÇırakAI.',
+        'Kiosos, yapay zekâ araştırması ve sahada çalışan ileri mühendislik üzerine kurulu bir şirkettir. ÇırakAI, telefon kamerasını ölçülebilir bir mekânsal hafızaya çevirir.',
     },
     nav: {
       site: 'Site',
