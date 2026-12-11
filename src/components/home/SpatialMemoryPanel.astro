@@ -1,0 +1,289 @@
+---
+import SitePhoto from '../SitePhoto.astro';
+import type { PanelCopy } from '../../i18n/pageCopy';
+import type { Locale } from '../../i18n/locales';
+
+type Props = {
+  locale: Locale;
+  copy: PanelCopy;
+};
+
+const { locale, copy } = Astro.props;
+const [tagA, tagB, tagC] = copy.tags;
+---
+
+<figure class="panel">
+  <div class="stage">
+    <SitePhoto
+      id="HOME-HERO-01"
+      locale={locale}
+      eager
+      frame="crisp"
+      sizes="(min-width: 960px) 40vw, 100vw"
+    />
+    <p class="badge">{copy.exampleLabel}</p>
+    <p class="clock">{copy.clock}</p>
+    <div class="overlay" aria-hidden="true">
+      <svg class="boxes" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <rect class="box" x="34" y="61" width="14" height="8" vector-effect="non-scaling-stroke" />
+        <rect class="box box--active" x="66" y="34" width="11" height="14" vector-effect="non-scaling-stroke" />
+        <path class="measure" d="M66 34 H76 M66 34 V42" vector-effect="non-scaling-stroke" />
+      </svg>
+      {tagA && <span class="chip chip--a chip--quiet">{tagA.id}</span>}
+      {
+        tagB && (
+          <span class="chip chip--b">
+            <span>{tagB.id}</span>
+            {tagB.xyz && <span class="chip__xyz">{tagB.xyz}</span>}
+          </span>
+        )
+      }
+      {tagC && <span class="chip chip--c chip--quiet">{tagC.id}</span>}
+      <div class="axis">
+        <div class="axis__line">
+          {
+            copy.ticks.map((tick) => (
+              <span class:list={['axis__tick', tick.active && 'is-active']}>
+                <span class="axis__mark" />
+                <span class="axis__label">{tick.label}</span>
+              </span>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption class="query">
+    <p class="query__flag">{copy.exampleLabel}</p>
+    <p class="query__q">{copy.query}</p>
+    <p class="query__a">{copy.answer}</p>
+    <p class="query__meta">{copy.meta}</p>
+  </figcaption>
+</figure>
+
+<style>
+  .panel {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .stage {
+    position: relative;
+    background: #111;
+  }
+
+  .badge,
+  .clock,
+  .chip,
+  .axis__label {
+    font-family: var(--font-mono);
+    font-weight: 400;
+  }
+
+  .badge,
+  .clock {
+    position: absolute;
+    z-index: 2;
+    margin: 0;
+    padding: 0.22rem 0.45rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #f4f4f4;
+    background: rgb(0 0 0 / 0.58);
+    border: 1px solid rgb(255 255 255 / 0.28);
+  }
+
+  .badge {
+    top: 0.65rem;
+    left: 0.65rem;
+  }
+
+  .clock {
+    top: 0.65rem;
+    right: 0.65rem;
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .boxes {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    color: rgb(255 255 255 / 0.88);
+    filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.85));
+  }
+
+  .box {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+  }
+
+  .box--active,
+  .measure {
+    stroke: #ff5a5f;
+  }
+
+  .measure {
+    fill: none;
+    stroke-width: 1.25;
+  }
+
+  .chip {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    max-width: 11rem;
+    padding: 0.28rem 0.4rem;
+    font-size: 0.6875rem;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+    color: #f5f5f5;
+    background: rgb(0 0 0 / 0.62);
+    border: 1px solid rgb(255 255 255 / 0.28);
+  }
+
+  .chip--b {
+    border-color: rgb(255 90 95 / 0.85);
+  }
+
+  .chip__xyz {
+    color: #ffb4b6;
+    white-space: pre-line;
+  }
+
+  .chip--a {
+    left: 34%;
+    top: 70%;
+  }
+
+  .chip--b {
+    left: 0.65rem;
+    top: 32%;
+  }
+
+  .chip--c {
+    display: none;
+  }
+
+  .axis {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 1.6rem 0.85rem 0.55rem;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.78), transparent);
+  }
+
+  .axis__line {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.25rem;
+    border-top: 1px solid rgb(255 255 255 / 0.45);
+    padding-top: 0.35rem;
+  }
+
+  .axis__tick {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.28rem;
+    min-width: 0;
+  }
+
+  .axis__mark {
+    width: 1px;
+    height: 0.45rem;
+    margin-top: -0.55rem;
+    background: rgb(255 255 255 / 0.7);
+  }
+
+  .axis__label {
+    font-size: 0.625rem;
+    letter-spacing: 0.02em;
+    color: rgb(255 255 255 / 0.82);
+  }
+
+  .axis__tick.is-active .axis__mark {
+    height: 0.7rem;
+    margin-top: -0.8rem;
+    background: #ff5a5f;
+  }
+
+  .axis__tick.is-active .axis__label {
+    color: #ff5a5f;
+  }
+
+  .query {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0.9rem 1rem 1rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .query__flag {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-sos);
+  }
+
+  .query__q {
+    margin: 0.15rem 0 0;
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--color-sos);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+  }
+
+  .query__a {
+    margin: 0.2rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--color-muted);
+  }
+
+  .query__meta {
+    margin: 0.15rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.01em;
+    color: var(--color-text);
+  }
+
+  @media (max-width: 720px) {
+    .chip--quiet {
+      display: none;
+    }
+
+    .chip--b {
+      left: 0.55rem;
+      right: auto;
+      top: 2.6rem;
+      bottom: auto;
+    }
+
+    .clock {
+      max-width: calc(100% - 7.5rem);
+    }
+  }
+</style>

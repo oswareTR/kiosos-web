@@ -1,8 +1,9 @@
 ---
-import SitePhoto from './SitePhoto.astro';
+import ArchitecturePipeline from './home/ArchitecturePipeline.astro';
+import SpatialMemoryPanel from './home/SpatialMemoryPanel.astro';
+import TimeScrubber from './home/TimeScrubber.astro';
 import { localePath } from '../i18n/locales';
-import type { ImageId } from '../i18n/siteImages';
-import { routePaths, type RouteId } from '../i18n/messages';
+import { routePaths } from '../i18n/messages';
 import { getHomeCopy } from '../i18n/pageCopy';
 import type { Locale } from '../i18n/locales';
 
@@ -19,63 +20,71 @@ const homeLd = {
   description: copy.description,
   inLanguage: locale === 'tr' ? 'tr' : 'en',
 };
-
-const cardImages: Partial<Record<RouteId, ImageId>> = {
-  cirakai: 'HOME-CARD-CIRAKAI-01',
-  mission: 'HOME-CARD-MISSION-01',
-  benchmark: 'HOME-CARD-BENCHMARK-01',
-};
 ---
 
 <div class="home">
-  <header class="stage">
-    <div class="stage__copy">
-      <img
-        class="mark"
-        src="/kio_face.svg"
-        alt=""
-        width="220"
-        height="200"
-        decoding="async"
-      />
-      <h1>
-        {copy.headlineBefore}<span class="accent">{copy.headlineAccent}</span>{copy.headlineAfter}
-      </h1>
-      <p class="lede">{copy.intro}</p>
+  <header class="hero">
+    <div class="hero__copy">
+      <p class="kicker">{copy.kicker}</p>
+      <h1>{copy.headline}</h1>
+      <p class="lede">{copy.subhead}</p>
+      <div class="ctas">
+        <a class="cta cta--primary" href={localePath(routePaths.cirakai, locale)}>{copy.ctaPrimary}</a>
+        <a class="cta cta--secondary" href={localePath(routePaths.benchmark, locale)}>{copy.ctaSecondary}</a>
+      </div>
     </div>
-    <div class="stage__photo">
-      <SitePhoto id="HOME-HERO-01" locale={locale} eager />
-    </div>
+    <SpatialMemoryPanel locale={locale} copy={copy.panel} />
   </header>
 
-  <section class="products" aria-labelledby="products-label">
-    <h2 id="products-label" class="products__label">{copy.exploreLabel}</h2>
-    <ol>
-      {
-        copy.cards.map((card, index) => {
-          const imageId = cardImages[card.route];
-          return (
+  <ArchitecturePipeline kicker={copy.pipelineKicker} steps={copy.pipeline} />
+
+  <section class="band" aria-labelledby="build-heading">
+    <div class="band__inner">
+      <p class="kicker">{copy.buildKicker}</p>
+      <h2 id="build-heading">{copy.buildStatement}</h2>
+      <p class="lede">{copy.buildBody}</p>
+      <div class="split">
+        <article>
+          <h3>{copy.researchTitle}</h3>
+          <p>{copy.researchText}</p>
+          <a href={localePath(routePaths.benchmark, locale)}>{copy.researchLink}</a>
+        </article>
+        <article>
+          <h3>{copy.productTitle}</h3>
+          <p>{copy.productText}</p>
+          <a href={localePath(routePaths.cirakai, locale)}>{copy.productLink}</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="tech" aria-labelledby="steps-heading">
+    <div class="band__inner">
+      <p class="kicker">{copy.stepsKicker}</p>
+      <h2 id="steps-heading">{copy.stepsStatement}</h2>
+      <ol class="steps">
+        {
+          copy.steps.map((step, index) => (
             <li>
-              <a href={localePath(routePaths[card.route], locale)}>
-                {imageId && (
-                  <div class="card-photo">
-                    <SitePhoto id={imageId} locale={locale} />
-                  </div>
-                )}
-                <span class="copy">
-                  <span class="index" aria-hidden="true">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span class="kicker">{card.kicker}</span>
-                  <span class="title">{card.title}</span>
-                  <span class="blurb">{card.blurb}</span>
-                </span>
-              </a>
+              <span class="n">{String(index + 1).padStart(2, '0')}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
             </li>
-          );
-        })
-      }
-    </ol>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <TimeScrubber copy={copy.scrub} />
+
+  <section class="tech" aria-labelledby="goal-heading">
+    <div class="band__inner">
+      <p class="kicker">{copy.credibilityKicker}</p>
+      <h2 id="goal-heading">{copy.credibilityStatement}</h2>
+      <p class="lede">{copy.credibilityBody}</p>
+      <a class="cta cta--secondary" href={localePath(routePaths.benchmark, locale)}>{copy.credibilityLink}</a>
+    </div>
   </section>
 
   <footer class="close">
@@ -90,97 +99,31 @@ const cardImages: Partial<Record<RouteId, ImageId>> = {
     padding-bottom: 6.5rem;
   }
 
-  .stage,
-  .products,
+  .hero,
+  .band__inner,
   .close {
-    width: min(68rem, calc(100% - 2.5rem));
+    width: min(72rem, calc(100% - 2.5rem));
     margin-inline: auto;
   }
 
-  .stage {
+  .hero {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 2.25rem;
-    padding: 1.25rem 0 3.25rem;
+    gap: 2rem;
+    padding: 0.35rem 0 3rem;
   }
 
-  .stage__copy {
+  .hero__copy {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
+    align-items: flex-start;
+    text-align: left;
+    min-width: 0;
   }
 
-  .stage__photo {
-    width: 100%;
-  }
-
-  @media (min-width: 900px) {
-    .stage {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(16rem, 30rem);
-      align-items: center;
-      gap: 3rem;
-      padding: 2rem 0 4rem;
-    }
-
-    .stage__copy {
-      align-items: flex-start;
-      text-align: left;
-      min-width: 0;
-      container-type: inline-size;
-    }
-
-    .lede {
-      max-width: 28rem;
-    }
-  }
-
-  .mark {
-    width: min(5.5rem, 28vw);
-    height: auto;
-    margin-bottom: 1.35rem;
-  }
-
-  :global([data-theme='dark']) .mark {
-    filter: invert(1);
-  }
-
-  h1 {
+  .kicker {
     margin: 0;
-    max-width: 11ch;
-    font-size: clamp(2.75rem, 8vw, 4.75rem);
-    font-weight: 600;
-    letter-spacing: -0.045em;
-    line-height: 0.98;
-  }
-
-  @media (min-width: 900px) {
-    h1 {
-      max-width: 100%;
-      font-size: clamp(2.4rem, 13cqi, 4rem);
-    }
-  }
-
-  .accent {
-    color: var(--color-sos);
-  }
-
-  .lede {
-    margin: 1.35rem 0 0;
-    max-width: 26rem;
-    font-size: 1.0625rem;
-    line-height: 1.55;
-    color: var(--color-muted);
-  }
-
-  .products {
-    padding: 0.5rem 0 2rem;
-  }
-
-  .products__label {
-    margin: 0 0 0.25rem;
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.14em;
@@ -188,98 +131,173 @@ const cardImages: Partial<Record<RouteId, ImageId>> = {
     color: var(--color-muted);
   }
 
-  ol {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  h1 {
+    margin: 0.7rem 0 0;
+    max-width: 18ch;
+    font-size: clamp(2.25rem, 7.4vw, 3.35rem);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
   }
 
-  li a {
+  h2 {
+    margin: 0.7rem 0 0;
+    max-width: 18ch;
+    font-size: clamp(2rem, 4.6vw, 3.2rem);
+    font-weight: 600;
+    letter-spacing: -0.042em;
+    line-height: 1.04;
+  }
+
+  .lede {
+    margin: 1.15rem 0 0;
+    max-width: 40rem;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--color-muted);
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.5rem;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.45rem 1.05rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-decoration: none;
+    border-radius: 999px;
+  }
+
+  .cta:focus-visible {
+    outline: 2px solid var(--color-sos);
+    outline-offset: 3px;
+  }
+
+  .cta--primary {
+    background: var(--color-sos);
+    color: #fff;
+    border: 1px solid var(--color-sos);
+  }
+
+  .cta--primary:hover {
+    background: color-mix(in srgb, var(--color-sos) 86%, black);
+  }
+
+  :global([data-theme='dark']) .cta--primary {
+    color: #140406;
+  }
+
+  :global([data-theme='dark']) .cta--primary:hover {
+    background: color-mix(in srgb, var(--color-sos) 88%, white);
+  }
+
+  .cta--secondary {
+    color: var(--color-text);
+    background: transparent;
+    border: 1px solid color-mix(in srgb, var(--color-text) 32%, transparent);
+  }
+
+  .cta--secondary:hover {
+    background: var(--color-hover);
+  }
+
+  .band {
+    padding: 4.25rem 0;
+  }
+
+  .split {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.35rem;
-    align-items: center;
-    padding: 2.25rem 0;
-    text-decoration: none;
-    color: inherit;
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+  }
+
+  .split article {
+    padding-top: 1rem;
     border-top: 1px solid var(--color-border);
   }
 
-  @media (min-width: 800px) {
-    li a {
-      grid-template-columns: minmax(18rem, 26rem) minmax(0, 1fr);
-      gap: 2.75rem;
-      padding: 2.75rem 0;
-    }
-  }
-
-  li:last-child a {
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  li a:hover .title {
-    color: var(--color-sos);
-    letter-spacing: -0.035em;
-  }
-
-  .card-photo {
-    width: 100%;
-    max-width: 32rem;
-    margin-inline: auto;
-  }
-
-  @media (min-width: 800px) {
-    .card-photo {
-      max-width: none;
-    }
-  }
-
-  .copy {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.4rem;
-    min-width: 0;
-  }
-
-  .index {
-    font-size: 0.8125rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    color: var(--color-muted);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .kicker {
-    font-size: 0.75rem;
+  .split h3,
+  .steps h3 {
+    margin: 0;
+    font-size: 1.25rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-muted);
+    letter-spacing: -0.03em;
+    line-height: 1.2;
   }
 
-  .title {
-    font-size: clamp(2.15rem, 5vw, 3.35rem);
-    font-weight: 600;
-    letter-spacing: -0.045em;
-    line-height: 1;
-    transition: letter-spacing 0.25s ease;
-  }
-
-  .blurb {
-    max-width: 28rem;
-    margin-top: 0.35rem;
-    font-size: 1.0625rem;
+  .split p,
+  .steps p {
+    margin: 0.55rem 0 0;
+    max-width: 36rem;
+    font-size: 0.975rem;
     line-height: 1.55;
     color: var(--color-muted);
   }
 
+  .split a {
+    display: inline-block;
+    margin-top: 0.85rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-sos);
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-sos) 45%, transparent);
+  }
+
+  .split a:hover {
+    border-bottom-color: var(--color-sos);
+  }
+
+  .tech {
+    background-color: var(--color-bg);
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--color-text) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-text) 7%, transparent) 1px, transparent 1px);
+    background-size: 28px 28px;
+    border-block: 1px solid var(--color-border);
+    padding: 4.25rem 0;
+  }
+
+  .tech .cta {
+    margin-top: 1.5rem;
+  }
+
+  .steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+  }
+
+  .steps li {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .n {
+    display: block;
+    margin-bottom: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
   .close {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.85rem;
-    padding: 3.5rem 0 1rem;
+    padding: 2.5rem 0 1rem;
   }
 
   .mission {
@@ -293,5 +311,33 @@ const cardImages: Partial<Record<RouteId, ImageId>> = {
 
   .mission:hover {
     border-bottom-color: var(--color-sos);
+  }
+
+  @media (min-width: 800px) {
+    .split,
+    .steps {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem 2.5rem;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(18rem, 0.88fr);
+      align-items: start;
+      gap: 2.75rem;
+      padding: 0.5rem 0 3.5rem;
+    }
+
+    h1 {
+      max-width: none;
+      font-size: clamp(2.7rem, 3.2vw, 3.85rem);
+    }
+
+    .steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
   }
 </style>

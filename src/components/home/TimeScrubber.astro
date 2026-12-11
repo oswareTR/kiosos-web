@@ -1,0 +1,386 @@
+---
+import type { ScrubCopy, ScrubObjectId } from '../../i18n/pageCopy';
+
+type Props = { copy: ScrubCopy };
+
+const { copy } = Astro.props;
+
+const layout: Record<ScrubObjectId, { state: 'still' | 'moved' | 'removed' | 'appeared'; x0: number; y0: number; x1: number; y1: number }> = {
+  vise: { state: 'still', x0: 18, y0: 42, x1: 18, y1: 42 },
+  wrench: { state: 'moved', x0: 38, y0: 34, x1: 66, y1: 60 },
+  can: { state: 'removed', x0: 46, y0: 72, x1: 46, y1: 72 },
+  caliper: { state: 'appeared', x0: 76, y0: 30, x1: 76, y1: 30 },
+};
+
+const order: ScrubObjectId[] = ['vise', 'wrench', 'can', 'caliper'];
+---
+
+<section class="time" aria-labelledby="time-heading">
+  <div class="time__inner">
+    <p class="kicker">{copy.kicker}</p>
+    <div class="time__head">
+      <h2 id="time-heading">{copy.statement}</h2>
+      <p class="lede">{copy.body}</p>
+    </div>
+
+    <div
+      class="scrub"
+      data-time-scrub
+      data-at="0"
+      data-early={copy.readoutEarly}
+      data-late={copy.readoutLate}
+    >
+      <div class="bench" aria-hidden="true">
+        <svg class="bench__rules" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <rect x="6" y="10" width="88" height="78" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" />
+          <line class="measure" x1="38" y1="34" x2="66" y2="60" vector-effect="non-scaling-stroke" />
+        </svg>
+        {
+          order.map((id) => {
+            const item = layout[id];
+            return (
+              <span
+                class="obj"
+                data-state={item.state}
+                style={`--x0:${item.x0}%;--y0:${item.y0}%;--x1:${item.x1}%;--y1:${item.y1}%`}
+              >
+                <span class="obj__box" />
+                <span class="obj__name">{copy.objects[id]}</span>
+              </span>
+            );
+          })
+        }
+        <p class="bench__flag">{copy.exampleLabel}</p>
+      </div>
+
+      <div class="scale">
+        <button type="button" class="scale__time is-active" data-scrub-jump="0">
+          {copy.early}
+        </button>
+        <label class="scale__slider">
+          <span class="sr">{copy.sliderLabel}</span>
+          <input
+            type="range"
+            min="0"
+            max="1"
+            step="1"
+            value="0"
+            data-scrub-range
+            aria-valuetext={copy.early}
+          />
+        </label>
+        <button type="button" class="scale__time" data-scrub-jump="1">
+          {copy.late}
+        </button>
+      </div>
+
+      <p class="readout" aria-live="polite">{copy.readoutEarly}</p>
+
+      <ul class="legend">
+        <li><span class="swatch swatch--moved" />{copy.moved}</li>
+        <li><span class="swatch swatch--appeared" />{copy.appeared}</li>
+        <li><span class="swatch swatch--removed" />{copy.removed}</li>
+        <li><span class="swatch swatch--still" />{copy.still}</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-time-scrub]').forEach((root) => {
+    const range = root.querySelector<HTMLInputElement>('[data-scrub-range]');
+    const readout = root.querySelector<HTMLElement>('.readout');
+    const jumps = root.querySelectorAll<HTMLButtonElement>('[data-scrub-jump]');
+    const early = root.dataset.early ?? '';
+    const late = root.dataset.late ?? '';
+
+    const apply = (value: string) => {
+      const at = value === '1' ? '1' : '0';
+      root.dataset.at = at;
+      if (range) {
+        range.value = at;
+        range.setAttribute('aria-valuetext', at === '1' ? late : early);
+      }
+      if (readout) readout.textContent = at === '1' ? late : early;
+      jumps.forEach((button) => {
+        button.classList.toggle('is-active', button.dataset.scrubJump === at);
+      });
+    };
+
+    range?.addEventListener('input', () => apply(range.value));
+    jumps.forEach((button) => {
+      button.addEventListener('click', () => apply(button.dataset.scrubJump ?? '0'));
+    });
+  });
+</script>
+
+<style>
+  .time {
+    background-color: var(--color-bg);
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--color-text) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-text) 7%, transparent) 1px, transparent 1px);
+    background-size: 28px 28px;
+    border-block: 1px solid var(--color-border);
+  }
+
+  .time__inner {
+    width: min(72rem, calc(100% - 2.5rem));
+    margin-inline: auto;
+    padding: 4rem 0;
+  }
+
+  .kicker {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .time__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-top: 0.85rem;
+  }
+
+  h2 {
+    margin: 0;
+    max-width: 16ch;
+    font-size: clamp(2rem, 4.5vw, 3.15rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+  }
+
+  .lede {
+    margin: 0;
+    max-width: 38rem;
+    color: var(--color-muted);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .scrub {
+    margin-top: 1.75rem;
+    padding: 1rem;
+    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+    border: 1px solid var(--color-border);
+  }
+
+  .bench {
+    position: relative;
+    height: 18rem;
+    color: var(--color-text);
+  }
+
+  .bench__rules {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: color-mix(in srgb, var(--color-text) 45%, transparent);
+  }
+
+  .measure {
+    stroke: var(--color-sos);
+    stroke-width: 1.25;
+  }
+
+  .bench__flag {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-sos);
+  }
+
+  .obj {
+    position: absolute;
+    left: var(--x0);
+    top: var(--y0);
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.28rem;
+    width: max-content;
+    max-width: 6.5rem;
+    transition:
+      left 0.35s ease,
+      top 0.35s ease,
+      opacity 0.35s ease;
+  }
+
+  .scrub[data-at='1'] .obj {
+    left: var(--x1);
+    top: var(--y1);
+  }
+
+  .obj__box {
+    width: 1.35rem;
+    height: 1.35rem;
+    border: 1px solid color-mix(in srgb, var(--color-text) 70%, transparent);
+    background: color-mix(in srgb, var(--color-bg) 70%, transparent);
+  }
+
+  .obj[data-state='moved'] .obj__box {
+    border-color: var(--color-sos);
+  }
+
+  .scrub[data-at='0'] .obj[data-state='appeared'] .obj__box,
+  .scrub[data-at='1'] .obj[data-state='removed'] .obj__box {
+    border-style: dashed;
+    opacity: 0.45;
+  }
+
+  .obj__name {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.01em;
+    text-align: center;
+    line-height: 1.3;
+    color: var(--color-text);
+  }
+
+  .scale {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.35rem;
+  }
+
+  .scale__time {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+    background: none;
+    border: none;
+    padding: 0.35rem 0.1rem;
+    cursor: pointer;
+  }
+
+  .scale__time.is-active {
+    color: var(--color-sos);
+  }
+
+  .scale__time:focus-visible,
+  .scale__slider input:focus-visible {
+    outline: 2px solid var(--color-sos);
+    outline-offset: 3px;
+  }
+
+  .scale__slider {
+    display: flex;
+    align-items: center;
+  }
+
+  .scale__slider input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 1px;
+    margin: 0;
+    background: color-mix(in srgb, var(--color-text) 35%, transparent);
+    cursor: pointer;
+  }
+
+  .scale__slider input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--color-sos);
+    border: 2px solid var(--color-bg);
+    box-shadow: 0 0 0 1px var(--color-sos);
+  }
+
+  .scale__slider input::-moz-range-thumb {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--color-sos);
+    border: 2px solid var(--color-bg);
+    box-shadow: 0 0 0 1px var(--color-sos);
+  }
+
+  .readout {
+    margin: 0.85rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--color-text);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.15rem;
+    margin: 0.85rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.02em;
+    color: var(--color-muted);
+  }
+
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .swatch {
+    width: 0.7rem;
+    height: 0.7rem;
+    border: 1px solid color-mix(in srgb, var(--color-text) 55%, transparent);
+  }
+
+  .swatch--moved {
+    border-color: var(--color-sos);
+  }
+
+  .swatch--appeared {
+    background: color-mix(in srgb, var(--color-text) 12%, transparent);
+  }
+
+  .swatch--removed {
+    border-style: dashed;
+  }
+
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 640px) {
+    .bench {
+      height: 16rem;
+    }
+
+    .obj__name {
+      font-size: 0.5625rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .obj {
+      transition: none;
+    }
+  }
+</style>

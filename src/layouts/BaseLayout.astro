@@ -1,11 +1,12 @@
 ---
+import { getImage } from 'astro:assets';
 import BottomNav from '../components/BottomNav.astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import ThemeSwitcher from '../components/ThemeSwitcher.astro';
 import TopLogo from '../components/TopLogo.astro';
 import { localeHtml, localeOg } from '../i18n/locales';
 import type { RouteId } from '../i18n/messages';
-import { altForImage, siteOgImage } from '../i18n/siteImages';
+import { altForImage, siteOgAsset, siteTextureAsset } from '../i18n/siteImages';
 import {
   alternateUrls,
   canonicalUrl,
@@ -37,35 +38,43 @@ const alternates = alternateUrls(route);
 const ogLocale = localeOg[locale];
 const ogLocaleAlt = locale === 'en' ? localeOg.tr : localeOg.en;
 
+const ogImage = await getImage({
+  src: siteOgAsset,
+  width: 1200,
+  height: 630,
+  format: 'webp',
+  quality: 68,
+  fit: 'cover',
+});
+const textureImage = await getImage({
+  src: siteTextureAsset,
+  width: 960,
+  format: 'webp',
+  quality: 30,
+});
+const ogWidth = Number(ogImage.attributes.width ?? 1200);
+const ogHeight = Number(ogImage.attributes.height ?? 630);
+
 const organizationLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Kiosos',
   url: 'https://kiosos.com',
-  email: 'contact@osware.org',
+  email: 'contact@kiosos.com',
   telephone: '+905514695665',
-  sameAs: ['https://osware.org'],
-  contactPoint: [
-    {
-      '@type': 'ContactPoint',
-      email: 'contact@osware.org',
-      telephone: '+90-551-469-5665',
-      contactType: 'customer support',
-      url: 'https://osware.org',
-      availableLanguage: ['English', 'Turkish'],
-    },
-    {
-      '@type': 'ContactPoint',
-      email: 'contact@kiosos.com',
-      contactType: 'customer support',
-    },
-  ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    email: 'contact@kiosos.com',
+    telephone: '+90-551-469-5665',
+    contactType: 'customer support',
+    availableLanguage: ['English', 'Turkish'],
+  },
   description: defaultDescription(locale),
 };
 ---
 
 <!doctype html>
-<html lang={localeHtml[locale]} data-theme="light">
+<html lang={localeHtml[locale]} data-theme="light" style={`--site-texture: url('${textureImage.src}')`}>
   <head>
     <script is:inline>
       (function () {
@@ -95,12 +104,12 @@ const organizationLd = {
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:locale:alternate" content={ogLocaleAlt} />
-    <meta property="og:image" content={new URL(siteOgImage, site.url).href} />
-    <meta property="og:image:width" content="2400" />
-    <meta property="og:image:height" content="1260" />
+    <meta property="og:image" content={new URL(ogImage.src, site.url).href} />
+    <meta property="og:image:width" content={String(ogWidth)} />
+    <meta property="og:image:height" content={String(ogHeight)} />
     <meta property="og:image:alt" content={altForImage('SITE-OG-01', locale)} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content={new URL(siteOgImage, site.url).href} />
+    <meta name="twitter:image" content={new URL(ogImage.src, site.url).href} />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={desc} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -126,6 +135,42 @@ const organizationLd = {
     box-sizing: border-box;
   }
 
+  @font-face {
+    font-family: 'IBM Plex Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/ibm-plex-mono-latin-400.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  @font-face {
+    font-family: 'IBM Plex Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/ibm-plex-mono-400.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+
+  @font-face {
+    font-family: 'IBM Plex Mono';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/ibm-plex-mono-latin-500.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  @font-face {
+    font-family: 'IBM Plex Mono';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/ibm-plex-mono-500.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+
   :root,
   [data-theme='light'] {
     color-scheme: light;
@@ -139,6 +184,7 @@ const organizationLd = {
     --color-sos: #c8102e;
     --shadow-float: 0 4px 24px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
     --shadow-menu: 0 8px 32px rgba(0, 0, 0, 0.12);
+    --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   }
 
   [data-theme='dark'] {
@@ -153,6 +199,7 @@ const organizationLd = {
     --color-sos: #ff5a5f;
     --shadow-float: 0 4px 24px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
     --shadow-menu: 0 8px 32px rgba(0, 0, 0, 0.55);
+    --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   }
 
   body {
@@ -195,7 +242,7 @@ const organizationLd = {
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background-image: url('/images/SITE-TEXTURE-01.webp');
+    background-image: var(--site-texture);
     /* Zoom into the open center of the bench so edge tools stay out of frame. */
     background-size: 240% auto;
     background-position: center;

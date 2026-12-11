@@ -1,4 +1,5 @@
 ---
+import { Picture } from 'astro:assets';
 import type { Locale } from '../i18n/locales';
 import { images, type ImageId } from '../i18n/siteImages';
 
@@ -6,21 +7,31 @@ type Props = {
   id: ImageId;
   locale: Locale;
   eager?: boolean;
+  frame?: 'soft' | 'crisp';
+  sizes?: string;
 };
 
-const { id, locale, eager = false } = Astro.props;
+const {
+  id,
+  locale,
+  eager = false,
+  frame = 'soft',
+  sizes = '(max-width: 800px) 100vw, 720px',
+} = Astro.props;
 const image = images[id];
 ---
 
-<figure class="photo">
-  <img
+<figure class:list={['photo', frame === 'crisp' && 'photo--crisp']}>
+  <Picture
     src={image.src}
     alt={image.alt[locale]}
-    width={image.width}
-    height={image.height}
-    loading={eager ? 'eager' : 'lazy'}
+    formats={['avif']}
+    fallbackFormat="webp"
+    widths={[480, 768, 1100, 1280]}
+    sizes={sizes}
+    quality={48}
+    priority={eager}
     decoding="async"
-    fetchpriority={eager ? 'high' : undefined}
   />
 </figure>
 
@@ -29,7 +40,11 @@ const image = images[id];
     margin: 0;
   }
 
-  .photo img {
+  .photo :global(picture) {
+    display: block;
+  }
+
+  .photo :global(img) {
     --fade-x: linear-gradient(
       to right,
       transparent 0,
@@ -51,12 +66,16 @@ const image = images[id];
     display: block;
     width: 100%;
     height: auto;
-    /* A short fringe only. The photograph stays sharp; the cut edge dissolves. */
     -webkit-mask-image: var(--fade-x), var(--fade-y);
     -webkit-mask-composite: source-in;
     -webkit-mask-repeat: no-repeat;
     mask-image: var(--fade-x), var(--fade-y);
     mask-composite: intersect;
     mask-repeat: no-repeat;
+  }
+
+  .photo--crisp :global(img) {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 </style>
